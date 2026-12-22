@@ -1,0 +1,32 @@
+"use server";
+import { endSession } from "@/data/api";
+import { redirect } from "next/navigation";
+import { allowed, authenticate } from "@/data/access";
+import { savePost } from "@/data/news";
+
+export async function authorized() {
+  return allowed("admin");
+}
+export async function login(data: FormData) {
+  if (!(await authenticate(data)))
+    redirect(
+      data.get("access") === "account"
+        ? "/admin?akses=akun&status=akungagal"
+        : "/admin?status=kuncigagal",
+    );
+  redirect("/admin?status=masuk#isi");
+}
+export async function logout() {
+  await endSession();
+  redirect("/admin");
+}
+export async function save(data: FormData) {
+  if (!(await allowed(data.get("action") === "delete" ? "admin" : "editor"))) redirect("/admin?status=gagal");
+  let status;
+  try {
+    status = await savePost(data);
+  } catch {
+    status = "disk";
+  }
+  redirect("/admin?status=" + status);
+}

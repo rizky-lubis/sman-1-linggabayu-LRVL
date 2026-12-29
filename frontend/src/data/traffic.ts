@@ -10,8 +10,8 @@ export async function count(id: string) {
 export async function series() {
   const days = (await dashboard())?.traffic ?? {},
     date = today();
-  return Array.from({ length: 7 }, (_, i) => {
-    const day = new Date(Date.parse(date) - (6 - i) * 86400000)
+  return Array.from({ length: 30 }, (_, i) => {
+    const day = new Date(Date.parse(date) - (29 - i) * 86400000)
       .toISOString()
       .slice(0, 10);
     return { day, ...(days[day] ?? { views: 0, unique: 0 }) };

@@ -31,7 +31,9 @@ export default async function Page() {
       </div>
       <section className={styles.vision}>
         <div className={styles.statement}>
-          <h2>Arsip sekolah</h2>
+          <h2>
+            <T text={"Arsip sekolah"} />
+          </h2>
           <p>{name}</p>
           {dated.length > 0 && (
             <div
@@ -60,10 +62,15 @@ export default async function Page() {
         </div>
       ) : (
         <p>
-          Arsip sejarah sekolah belum tersedia di situs ini. Alumni yang
-          memiliki dokumentasi atau catatan sejarah dapat{" "}
-          <Link href="/kontak">menghubungi sekolah</Link> untuk membantu
-          melengkapinya.
+          <T
+            text={
+              "Arsip sejarah sekolah belum tersedia di situs ini. Alumni yang memiliki dokumentasi atau catatan sejarah dapat"
+            }
+          />{" "}
+          <Link href="/kontak">
+            <T text={"menghubungi sekolah"} />
+          </Link>{" "}
+          <T text={"untuk membantu melengkapinya."} />
         </p>
       )}
     </article>

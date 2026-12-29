@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { T } from "@/components/Language";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export async function filterStaff(params: Query) {
   );
   return { all, results, q, group };
 }
-export function Search({
+export async function Search({
   q,
   group,
   admin = false,
@@ -38,28 +39,45 @@ export function Search({
   group: string;
   admin?: boolean;
 }) {
+  const en = (await cookies()).get("school-lang")?.value === "en";
   const path = admin ? "/admin/guru" : "/guru#daftar";
   return (
     <form className="actions staffSearch" key={q + group} action={path}>
       <input
         type="search"
         name="q"
-        aria-label="Cari nama, jabatan atau mata pelajaran"
-        placeholder="Nama, jabatan, atau mapel"
+        aria-label={
+          en
+            ? "Search by name, role or subject"
+            : "Cari nama, jabatan atau mata pelajaran"
+        }
+        placeholder={en ? "Name, role or subject" : "Nama, jabatan, atau mapel"}
         defaultValue={q}
         maxLength={100}
       />
-      <select name="jenis" aria-label="Jenis pegawai" defaultValue={group}>
+      <select
+        name="jenis"
+        aria-label={en ? "Staff group" : "Jenis pegawai"}
+        defaultValue={group}
+      >
         <option value="">
           <T text={"Semua"} />
         </option>
-        <option>Guru</option>
-        <option>Tenaga Kependidikan</option>
+        <option value="Guru">
+          <T text={"Guru"} />
+        </option>
+        <option value="Tenaga Kependidikan">
+          <T text={"Tenaga Kependidikan"} />
+        </option>
       </select>
       <button>
         <T text={"Cari"} />
       </button>
-      {(q || group) && <Link href={path}>Atur ulang</Link>}
+      {(q || group) && (
+        <Link href={path}>
+          <T text={"Atur ulang"} />
+        </Link>
+      )}
     </form>
   );
 }

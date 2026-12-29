@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { T } from "@/components/Language";
 import Link from "next/link";
 import { media } from "@/data/media";
@@ -106,19 +107,26 @@ export default async function SearchPage({
 }: {
   searchParams: Promise<{ q?: string }>;
 }) {
+  const en = (await cookies()).get("school-lang")?.value === "en";
   const q = String((await searchParams).q ?? "")
     .trim()
     .slice(0, 100);
   const results = q ? await search(q) : [];
   return (
     <section className="paper siteSearch">
-      <h1>Cari informasi</h1>
+      <h1>
+        <T text={"Cari informasi"} />
+      </h1>
       <form action="/cari" role="search" className="actions" key={q}>
         <input
           type="search"
-          aria-label="Kata kunci"
+          aria-label={en ? "Search term" : "Kata kunci"}
           name="q"
-          placeholder="Cari guru, berita, kegiatan…"
+          placeholder={
+            en
+              ? "Search teachers, news, activities…"
+              : "Cari guru, berita, kegiatan…"
+          }
           defaultValue={q}
           maxLength={100}
           required
@@ -130,8 +138,10 @@ export default async function SearchPage({
       {q && (
         <p role="status">
           {results.length
-            ? results.length + " hasil untuk"
-            : "Tidak ada hasil untuk"}{" "}
+            ? results.length + (en ? " results for" : " hasil untuk")
+            : en
+              ? "No results for"
+              : "Tidak ada hasil untuk"}{" "}
           “{q}”
         </p>
       )}
@@ -143,7 +153,7 @@ export default async function SearchPage({
           <div className="actions">
             {["SPMB", "Guru", "Prestasi", "Pramuka", "Fasilitas"].map((t) => (
               <Link key={t} className="button secondary" href={"/cari?q=" + t}>
-                {t}
+                <T text={t} />
               </Link>
             ))}
           </div>
@@ -152,7 +162,9 @@ export default async function SearchPage({
       {results.map((r) => (
         <Link href={r.href} key={r.href + r.title} className="row">
           <span>
-            <small>{r.group}</small>
+            <small>
+              <T text={r.group} />
+            </small>
             <strong>{r.title}</strong>
           </span>
           <b aria-hidden>→</b>

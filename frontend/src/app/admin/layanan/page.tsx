@@ -27,7 +27,13 @@ export default async function Page({
   searchParams: Promise<{ status?: string }>;
 }) {
   if (!(await allowed("admin"))) redirect("/admin");
-  const { students = [], open, docs = [], log = [] } = await adminServices();
+  const {
+    students = [],
+    open,
+    panorama,
+    docs = [],
+    log = [],
+  } = await adminServices();
   const { status } = await searchParams;
   const m = await media();
   const assets = [
@@ -72,9 +78,11 @@ export default async function Page({
       <h1>Layanan sekolah</h1>
       {status && (
         <p role="status">
-          {status === "saved"
-            ? "Perubahan tersimpan."
-            : "Perubahan gagal. Periksa kolom dan coba lagi."}
+          {status === "ratio"
+            ? "Pilih panorama dengan perbandingan lebar dan tinggi 2:1."
+            : status === "saved"
+              ? "Perubahan tersimpan."
+              : "Perubahan gagal. Periksa kolom dan coba lagi."}
         </p>
       )}
       <div className="serviceNav">
@@ -97,7 +105,14 @@ export default async function Page({
         {students.map((s) => (
           <details key={s.id}>
             <summary>
-              {s.name} · {s.reviewed ? "Diperiksa" : "Baru"}
+              {s.name} ·{" "}
+              {s.progress === "done"
+                ? "Selesai"
+                : s.progress === "follow"
+                  ? "Perlu kontak"
+                  : s.reviewed
+                    ? "Diperiksa"
+                    : "Baru"}
             </summary>
             <p>
               {s.origin} · {s.contact}
@@ -106,7 +121,17 @@ export default async function Page({
             </p>
             <form action={change}>
               <input name="id" type="hidden" value={s.id} />
-              {!s.reviewed && (
+              {s.progress !== "follow" && (
+                <button name="op" value="follow">
+                  Minta hubungi sekolah
+                </button>
+              )}
+              {s.progress !== "done" && (
+                <button name="op" value="done">
+                  Tandai selesai
+                </button>
+              )}
+              {(!s.reviewed || s.progress !== "review") && (
                 <button name="op" value="review">
                   Tandai diperiksa
                 </button>
@@ -154,6 +179,27 @@ export default async function Page({
         ))}
       </section>
       <section id="assets">
+        <h2>Tur panorama 360°</h2>
+        <p>
+          Unggah foto panorama equirectangular 2:1 di galeri, lalu pilih di
+          sini. Periksa tampilan di halaman tur.
+        </p>
+        <form action={change}>
+          <label>
+            Foto panorama
+            <select name="panorama" defaultValue={panorama || ""}>
+              <option value="">Nonaktif</option>
+              {m.photos.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button name="op" value="panorama">
+            Simpan panorama
+          </button>
+        </form>
         <h2>Pustaka media</h2>
         <Library items={assets} />
       </section>

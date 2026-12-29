@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { T, useEnglish } from "./Language";
-import { useRouter } from "next/navigation";
+import Notifications from "./Notifications";
 import Link from "next/link";
 type Alert = { slug: string; title: string; version: string };
-export default function SchoolTools({ alerts }: { alerts: Alert[] }) {
-  const router = useRouter();
+export default function SchoolTools({ alerts: initial }: { alerts: Alert[] }) {
+  const [alerts, refresh] = useState(initial);
   const dialog = useRef<HTMLDialogElement>(null),
     en = useEnglish();
   const [unread, setUnread] = useState(false);
@@ -37,7 +37,11 @@ export default function SchoolTools({ alerts }: { alerts: Alert[] }) {
         }
         onClick={() => {
           dialog.current?.showModal();
-          router.refresh();
+          void fetch("/pengumuman.json", { cache: "no-store" })
+            .then(async (r) => {
+              if (r.ok) refresh(await r.json());
+            })
+            .catch(() => {});
         }}
         data-new={unread}
       >
@@ -93,6 +97,7 @@ export default function SchoolTools({ alerts }: { alerts: Alert[] }) {
         <Link href="/berita?jenis=Pengumuman" onClick={close}>
           <T text="Lihat semua pengumuman" /> →
         </Link>
+        <Notifications refresh={refresh} />
         <h2>
           <T text="Bahasa dan aksesibilitas" />
         </h2>
@@ -110,7 +115,9 @@ export default function SchoolTools({ alerts }: { alerts: Alert[] }) {
           <option value="id">Bahasa Indonesia</option>
           <option value="en">English</option>
         </select>
-        {en && <p>School content and the admin area remain in Indonesian.</p>}
+        {en && (
+          <p>School records and posts are shown in their original language.</p>
+        )}
         {["Teks besar", "Kontras tinggi", "Kurangi gerakan"].map((label, i) => (
           <label key={label}>
             <input

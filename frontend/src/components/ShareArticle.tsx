@@ -29,7 +29,9 @@ export default function ShareArticle({ title }: { title: string }) {
   }
   return (
     <section className="shareArticle" aria-label="Bagikan tulisan">
-      <strong>Bagikan tulisan</strong>
+      <strong>
+        <T text={"Bagikan tulisan"} />
+      </strong>
       <div>
         {["WhatsApp", "Facebook", "Telegram"].map((name) => (
           <button key={name} onClick={() => share(name)}>

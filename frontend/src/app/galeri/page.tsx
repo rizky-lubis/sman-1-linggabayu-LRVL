@@ -16,7 +16,9 @@ export default async function GalleryPage() {
             <p>
               <T text={"Belum ada foto kegiatan yang diterbitkan."} />
             </p>
-            <Link href="/berita">Baca kabar sekolah →</Link>
+            <Link href="/berita">
+              <T text={"Baca kabar sekolah →"} />
+            </Link>
           </div>
         )}
       </div>

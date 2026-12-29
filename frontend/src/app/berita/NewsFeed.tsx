@@ -10,7 +10,9 @@ export default async function NewsFeed({ posts }: { posts: Post[] }) {
   const [lead, ...rest] = posts;
   if (!lead)
     return (
-      <div className="emptyGallery">Belum ada tulisan untuk ditampilkan.</div>
+      <div className="emptyGallery">
+        <T text={"Belum ada tulisan untuk ditampilkan."} />
+      </div>
     );
   return (
     <>
@@ -19,7 +21,9 @@ export default async function NewsFeed({ posts }: { posts: Post[] }) {
         href={"/berita/" + lead.slug}
       >
         <div className={styles.statement}>
-          <small className="newsKicker">{lead.category}</small>
+          <small className="newsKicker">
+            <T text={lead.category} />
+          </small>
           <h2 className="leadTitle">{lead.title}</h2>
           <time dateTime={lead.date}>{dateLabel(lead.date)}</time>
           <span className="readMore">
@@ -43,7 +47,9 @@ export default async function NewsFeed({ posts }: { posts: Post[] }) {
           {rest.map((post) => (
             <Link key={post.slug} href={"/berita/" + post.slug}>
               <div>
-                <small>{post.category}</small>
+                <small>
+                  <T text={post.category} />
+                </small>
                 <time dateTime={post.date}>{dateLabel(post.date)}</time>
                 <h2>{post.title}</h2>
                 <p>{post.body.replace(/\s+/g, " ").slice(0, 260)}</p>

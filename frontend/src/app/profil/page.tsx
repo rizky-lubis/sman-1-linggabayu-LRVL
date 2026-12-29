@@ -57,7 +57,7 @@ export default async function Page() {
               s.npsn
             }
           >
-            Data Kemendikdasmen ↗
+            <T text={"Data Kemendikdasmen ↗"} />
           </a>
         </section>
       </div>
@@ -68,7 +68,9 @@ export default async function Page() {
         <Link href="/fasilitas">
           <T text={"Fasilitas sekolah →"} />
         </Link>
-        <Link href="/kontak">Lokasi dan kontak →</Link>
+        <Link href="/kontak">
+          <T text={"Lokasi dan kontak →"} />
+        </Link>
       </div>
     </SchoolPage>
   );

@@ -25,7 +25,7 @@ export default async function Page() {
               s.lng
             }
           >
-            Buka Google Maps ↗
+            <T text={"Buka Google Maps ↗"} />
           </a>
         </div>
         <CampusPhoto section="hero" />
@@ -33,13 +33,17 @@ export default async function Page() {
       <div className="serviceColumns contactColumns">
         <div>
           <section>
-            <h2>Email sekolah</h2>
+            <h2>
+              <T text={"Email sekolah"} />
+            </h2>
             <a className="schoolEmail" href={"mailto:" + s.email}>
               {s.email}
             </a>
           </section>
           <section>
-            <h2>Kegiatan di Facebook</h2>
+            <h2>
+              <T text={"Kegiatan di Facebook"} />
+            </h2>
             <div className="serviceLinks">
               {[
                 ["OSIS", "100079764558308"],
@@ -57,7 +61,9 @@ export default async function Page() {
           </section>
         </div>
         <section className="serviceBox">
-          <h2>Kirim pesan</h2>
+          <h2>
+            <T text={"Kirim pesan"} />
+          </h2>
           <Draft email={s.email} />
         </section>
       </div>

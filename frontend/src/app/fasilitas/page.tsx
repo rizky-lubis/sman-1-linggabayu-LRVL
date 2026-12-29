@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 import { facilities } from "@/data/media";
 import SchoolPage from "@/components/SchoolPage";
@@ -11,8 +12,12 @@ export default async function Facilities() {
         <SchoolCollection items={list} />
       ) : (
         <div className="emptyGallery">
-          <p>Informasi fasilitas sekolah belum diterbitkan.</p>
-          <Link href="/kontak">Hubungi sekolah →</Link>
+          <p>
+            <T text={"Informasi fasilitas sekolah belum diterbitkan."} />
+          </p>
+          <Link href="/kontak">
+            <T text={"Hubungi sekolah →"} />
+          </Link>
         </div>
       )}
     </SchoolPage>

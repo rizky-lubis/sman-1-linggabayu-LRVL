@@ -8,11 +8,14 @@ export type Application = {
   contact: string;
   time: string;
   reviewed: boolean;
+  progress?: "review" | "follow" | "done";
+  code?: string;
 };
 type DocumentLink = { id: string; title: string; url: string };
 type Entry = { time: string; actor: string; area: string; detail: string };
 export type Portal = {
   open?: boolean;
+  panorama?: string;
   docs?: DocumentLink[];
   students?: Application[];
   log?: Entry[];
@@ -25,6 +28,10 @@ function apply(p: Portal, form: FormData, actor: string) {
     students = (p.students ??= []);
   let detail = "";
   switch (action) {
+    case "panorama":
+      p.panorama = f("panorama");
+      detail = "Panorama tur diperbarui";
+      break;
     case "open":
     case "close":
       p.open = action === "open";
@@ -51,6 +58,8 @@ function apply(p: Portal, form: FormData, actor: string) {
       detail = "Dokumen dihapus · " + docs.find((d) => d.id === id)?.title;
       p.docs = docs.filter((d) => d.id !== id);
       break;
+    case "follow":
+    case "done":
     case "review":
     case "erase":
       if (!students.some((d) => d.id === id)) return "invalid";
@@ -60,9 +69,14 @@ function apply(p: Portal, form: FormData, actor: string) {
         detail = "Data pendaftar dihapus";
       } else {
         p.students = students.map((d) =>
-          d.id === id ? { ...d, reviewed: true } : d,
+          d.id === id ? { ...d, reviewed: true, progress: action } : d,
         );
-        detail = "Pendaftaran diperiksa";
+        detail =
+          action === "follow"
+            ? "Diminta menghubungi sekolah"
+            : action === "done"
+              ? "Tindak lanjut selesai"
+              : "Pendaftaran diperiksa";
       }
       break;
     default:
@@ -129,6 +143,17 @@ export async function changeService(form: FormData) {
   const user = await session();
   if (!user || user.role === "editor" || form.get("op") === "apply")
     return "invalid";
+  if (form.get("op") === "panorama" && form.get("panorama")) {
+    const { readPhoto, media } = await import("./media");
+    const id = String(form.get("panorama"));
+    if (!(await media()).photos.some((p) => p.id === id)) return "invalid";
+    const image = await readPhoto(id + ".webp");
+    if (!image) return "invalid";
+    const sharp = (await import("sharp")).default;
+    const { width, height } = await sharp(image).metadata();
+    if (!width || !height || Math.abs(width / height - 2) > 0.025)
+      return "ratio";
+  }
   return update((p) => apply(p, form, user.name));
 }
 export async function register(form: FormData) {
@@ -158,11 +183,19 @@ async function update(fn: (p: Portal) => string) {
   throw Error("Layanan sibuk");
 }
 export async function services() {
-  const { open, docs } = (await load()).state;
-  return { open, docs };
+  const { open, docs, panorama } = (await load()).state;
+  return { open, docs, panorama };
 }
 export async function adminServices() {
   const user = await session();
   if (!user || user.role === "editor") throw Error("Akses ditolak");
   return (await load()).state;
+}
+
+export async function track(code: string): Promise<string> {
+  const form = new FormData();
+  form.set("code", code);
+  const res = await request("track", form);
+  if (!res.ok) throw Error();
+  return (await res.json()).status;
 }

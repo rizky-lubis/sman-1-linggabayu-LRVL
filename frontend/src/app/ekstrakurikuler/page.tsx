@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import SchoolCollection from "@/components/SchoolCollection";
@@ -11,6 +12,7 @@ export default async function Activities({
 }: {
   searchParams: Promise<{ q?: string }>;
 }) {
+  const en = (await cookies()).get("school-lang")?.value === "en";
   const q = String((await searchParams).q ?? "")
     .trim()
     .slice(0, 100);
@@ -28,15 +30,25 @@ export default async function Activities({
           <input
             type="search"
             name="q"
-            aria-label="Cari kegiatan, pembina, atau jadwal"
-            placeholder="Kegiatan, pembina, jadwal"
+            aria-label={
+              en
+                ? "Search activities, advisors or schedules"
+                : "Cari kegiatan, pembina, atau jadwal"
+            }
+            placeholder={
+              en ? "Activity, advisor or schedule" : "Kegiatan, pembina, jadwal"
+            }
             defaultValue={q}
             maxLength={100}
           />
           <button>
             <T text={"Cari"} />
           </button>
-          {q && <Link href="/ekstrakurikuler">Atur ulang</Link>}
+          {q && (
+            <Link href="/ekstrakurikuler">
+              <T text={"Atur ulang"} />
+            </Link>
+          )}
         </form>
       )}
       {items.length ? (
@@ -44,11 +56,19 @@ export default async function Activities({
       ) : (
         <div className="emptyGallery">
           {all.length ? (
-            <p>Tidak ada kegiatan yang cocok. Coba kata kunci lain.</p>
+            <p>
+              <T
+                text={"Tidak ada kegiatan yang cocok. Coba kata kunci lain."}
+              />
+            </p>
           ) : (
             <>
-              <p>Daftar ekstrakurikuler belum diterbitkan.</p>
-              <Link href="/kontak">Hubungi sekolah →</Link>
+              <p>
+                <T text={"Daftar ekstrakurikuler belum diterbitkan."} />
+              </p>
+              <Link href="/kontak">
+                <T text={"Hubungi sekolah →"} />
+              </Link>
             </>
           )}
         </div>

@@ -1,16 +1,17 @@
 "use client";
-import { T } from "@/components/Language";
+import { T, useEnglish } from "@/components/Language";
 
 import { calendarUrl } from "./export";
 import { calendarEntries, covers, labels } from "./dates";
 import Link from "next/link";
 import { useState } from "react";
 import type { EventItem } from "@/data/office";
-const format = (date: string, options: Intl.DateTimeFormatOptions) =>
-  new Date(date + "T12:00:00Z").toLocaleDateString("id-ID", {
-    ...options,
-    timeZone: "Asia/Jakarta",
-  });
+const formatter =
+  (en: boolean) => (date: string, options: Intl.DateTimeFormatOptions) =>
+    new Date(date + "T12:00:00Z").toLocaleDateString(en ? "en-GB" : "id-ID", {
+      ...options,
+      timeZone: "Asia/Jakarta",
+    });
 const pad = (n: number) => String(n).padStart(2, "0");
 function CalendarIcon() {
   return (
@@ -64,6 +65,8 @@ export default function Calendar({
   items: EventItem[];
   today: string;
 }) {
+  const en = useEnglish(),
+    format = formatter(en);
   const [month, setMonth] = useState(today.slice(0, 7)),
     [selected, select] = useState("");
   const [year, m] = month.split("-").map(Number);
@@ -85,10 +88,13 @@ export default function Calendar({
   }
   return (
     <div className="agendaLayout">
-      <section className="monthPanel" aria-label="Kalender kegiatan">
+      <section
+        className="monthPanel"
+        aria-label={en ? "Calendar" : "Kalender kegiatan"}
+      >
         <div className="monthHead">
           <button
-            aria-label="Bulan sebelumnya"
+            aria-label={en ? "Previous month" : "Bulan sebelumnya"}
             disabled={month === "2000-01"}
             onClick={() => move(-1)}
           >
@@ -96,7 +102,7 @@ export default function Calendar({
           </button>
           <div>
             <select
-              aria-label="Bulan"
+              aria-label={en ? "Month" : "Bulan"}
               value={m}
               onChange={(e) => go(year + "-" + pad(Number(e.target.value)))}
             >
@@ -107,7 +113,7 @@ export default function Calendar({
               ))}
             </select>
             <select
-              aria-label="Tahun"
+              aria-label={en ? "Year" : "Tahun"}
               value={year}
               onChange={(e) => go(e.target.value + "-" + pad(m))}
             >
@@ -119,7 +125,7 @@ export default function Calendar({
             </select>
           </div>
           <button
-            aria-label="Bulan berikutnya"
+            aria-label={en ? "Next month" : "Bulan berikutnya"}
             disabled={month === "2099-12"}
             onClick={() => move(1)}
           >
@@ -127,7 +133,10 @@ export default function Calendar({
           </button>
         </div>
         <div className="monthGrid">
-          {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (
+          {(en
+            ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+            : ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
+          ).map((d) => (
             <span key={d}>{d}</span>
           ))}
           {Array.from({ length: count }, (_, i) => {
@@ -162,7 +171,9 @@ export default function Calendar({
           })}
         </div>
         <div className="monthFoot">
-          <span className="redDay">Minggu dan libur nasional</span>
+          <span className="redDay">
+            <T text={"Minggu dan libur nasional"} />
+          </span>
           <button
             className="secondary"
             onClick={() => {
@@ -177,40 +188,51 @@ export default function Calendar({
           {Object.entries(labels).map(([kind, label]) => (
             <span key={kind}>
               <i data-kind={kind} />
-              {label}
+              <T text={label} />
             </span>
           ))}
         </div>
         <details className="calendarSources">
-          <summary>Sumber dan cakupan kalender</summary>
+          <summary>
+            <T text={"Sumber dan cakupan kalender"} />
+          </summary>
           <p>
-            Jadwal SMA mengikuti{" "}
+            <T text={"Jadwal SMA mengikuti"} />{" "}
             <a href="https://id.scribd.com/document/1058242759/Keputusan-Kadisdik-Provsu-ttg-Kalender-pendidikan-2026-2027">
-              kalender pendidikan Sumatera Utara 2026/2027
+              <T text={"kalender pendidikan Sumatera Utara 2026/2027"} />
             </a>
-            . Rentang asesmen menunjukkan periode pelaksanaan. Jadwal tiap kelas
-            mengikuti pengumuman sekolah.
+            <T
+              text={
+                ". Rentang asesmen menunjukkan periode pelaksanaan. Jadwal tiap kelas mengikuti pengumuman sekolah."
+              }
+            />
           </p>
           <p>
-            Libur nasional dan cuti bersama mengacu pada SKB 3 Menteri{" "}
+            <T
+              text={
+                "Libur nasional dan cuti bersama mengacu pada SKB 3 Menteri"
+              }
+            />{" "}
             <a href="https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026">
               2026
             </a>{" "}
-            dan{" "}
+            <T text={"dan"} />{" "}
             <a href="https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027">
               2027
             </a>
-            . Hari peringatan tidak otomatis menjadi hari libur.
+            <T text={". Hari peringatan tidak otomatis menjadi hari libur."} />
           </p>
         </details>
       </section>
       <section
         className="schedule"
         aria-live="polite"
-        aria-label="Daftar kegiatan"
+        aria-label={en ? "Events" : "Daftar kegiatan"}
       >
         <div className="agendaTitle">
-          <small>{selected ? "Agenda harian" : "Agenda bulanan"} · WIB</small>
+          <small>
+            <T text={selected ? "Agenda harian" : "Agenda bulanan"} /> · WIB
+          </small>
           <h2>
             {format(
               selected || month + "-01",
@@ -227,7 +249,11 @@ export default function Calendar({
         </div>
         {(year < 2026 || year > 2027) && (
           <p className="calendarLimit">
-            Hari libur nasional dan peringatan tersedia untuk 2026 dan 2027.
+            <T
+              text={
+                "Hari libur nasional dan peringatan tersedia untuk 2026 dan 2027."
+              }
+            />
           </p>
         )}
         {visible.map((item) => (
@@ -239,7 +265,7 @@ export default function Calendar({
             <div>
               <small>
                 <i data-kind={item.kind} />
-                {labels[item.kind]}
+                <T text={labels[item.kind]} />
                 {item.time && " · " + item.time + " WIB"}
               </small>
               <h3>{item.title}</h3>
@@ -260,7 +286,8 @@ export default function Calendar({
                 rel="noopener noreferrer"
                 href={calendarUrl(item)}
               >
-                + Google Calendar{item.time ? " · 1 jam" : ""} ↗
+                + Google Calendar
+                {item.time ? (en ? " · 1 hour" : " · 1 jam") : ""} ↗
               </a>
             </div>
           </article>
@@ -269,14 +296,22 @@ export default function Calendar({
           <div className="agendaEmpty">
             <CalendarIcon />
             <h3>
-              {selected
-                ? "Tidak ada kegiatan terjadwal"
-                : "Belum ada jadwal kegiatan"}
+              <T
+                text={
+                  selected
+                    ? "Tidak ada kegiatan terjadwal"
+                    : "Belum ada jadwal kegiatan"
+                }
+              />
             </h3>
             <p>
-              {selected
-                ? "Pilih tanggal lain atau lihat seluruh agenda bulan ini."
-                : "Jadwal bulan ini akan tampil setelah diumumkan oleh sekolah."}
+              <T
+                text={
+                  selected
+                    ? "Pilih tanggal lain atau lihat seluruh agenda bulan ini."
+                    : "Jadwal bulan ini akan tampil setelah diumumkan oleh sekolah."
+                }
+              />
             </p>
             {!selected && !!visible.length && next && (
               <Link href="/berita?jenis=Pengumuman">
@@ -287,12 +322,13 @@ export default function Calendar({
         )}
         {selected ? (
           <button className="secondary" onClick={() => select("")}>
-            Lihat seluruh bulan
+            <T text={"Lihat seluruh bulan"} />
           </button>
         ) : (
           next && (
             <button onClick={() => go(next.date.slice(0, 7))}>
-              Agenda {format(next.date, { month: "long", year: "numeric" })} →
+              <T text={"Agenda"} />{" "}
+              {format(next.date, { month: "long", year: "numeric" })} →
             </button>
           )
         )}

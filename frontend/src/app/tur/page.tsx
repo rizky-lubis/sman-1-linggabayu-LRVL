@@ -1,3 +1,5 @@
+import { services } from "@/data/services";
+import Panorama from "./Panorama";
 import { facilities, media } from "@/data/media";
 import SchoolPage from "@/components/SchoolPage";
 import Tour from "./Tour";
@@ -5,8 +7,13 @@ import { photoUrl, defaults } from "@/data/photos";
 import { profile } from "@/data/profile";
 export default async function Page() {
   const [m, f, s] = await Promise.all([media(), facilities(), profile()]);
+  const panorama = (await services()).panorama;
+  const selected = m.photos.find((p) => p.id === panorama);
   return (
     <SchoolPage title="Tur sekolah">
+      {selected && (
+        <Panorama src={photoUrl(selected.id)} title={selected.title} />
+      )}
       <Tour
         stops={[
           {
@@ -19,13 +26,11 @@ export default async function Page() {
             description: p.description,
             src: photoUrl(p.image),
           })),
-          ...m.photos
-            .slice(0, 3)
-            .map((p) => ({
-              name: p.title,
-              description: p.category,
-              src: photoUrl(p.id),
-            })),
+          ...m.photos.slice(0, 3).map((p) => ({
+            name: p.title,
+            description: p.category,
+            src: photoUrl(p.id),
+          })),
         ]}
       />
     </SchoolPage>

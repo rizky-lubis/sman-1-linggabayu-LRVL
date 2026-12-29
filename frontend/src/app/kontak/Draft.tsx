@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/Language";
 
 export default function Draft({ email }: { email: string }) {
   return (
@@ -18,7 +19,7 @@ export default function Draft({ email }: { email: string }) {
       }}
     >
       <label>
-        Subjek
+        <T text={"Subjek"} />
         <input
           required
           maxLength={80}
@@ -27,7 +28,7 @@ export default function Draft({ email }: { email: string }) {
         />
       </label>
       <label>
-        Pesan
+        <T text={"Pesan"} />
         <textarea
           required
           name="body"
@@ -37,11 +38,15 @@ export default function Draft({ email }: { email: string }) {
         />
       </label>
       <p>
-        Hindari mencantumkan NIK, nomor kartu keluarga, atau data pribadi siswa.
-        Tekan Kirim di aplikasi email untuk menyelesaikan pengiriman. Jika
-        aplikasi tidak terbuka, salin pesan dan alamat email sekolah.
+        <T
+          text={
+            "Hindari mencantumkan NIK, nomor kartu keluarga, atau data pribadi siswa. Tekan Kirim di aplikasi email untuk menyelesaikan pengiriman. Jika aplikasi tidak terbuka, salin pesan dan alamat email sekolah."
+          }
+        />
       </p>
-      <button>Buka aplikasi email ↗</button>
+      <button>
+        <T text={"Buka aplikasi email ↗"} />
+      </button>
     </form>
   );
 }

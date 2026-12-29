@@ -13,7 +13,9 @@ export default async function Footer({ logo }: { logo: string }) {
             <Crest src={logo} />
             <div>
               <strong>{s.name}</strong>
-              <p>{s.motto}</p>
+              <p>
+                <T text={s.motto} />
+              </p>
             </div>
           </div>
           <p>{s.address}</p>

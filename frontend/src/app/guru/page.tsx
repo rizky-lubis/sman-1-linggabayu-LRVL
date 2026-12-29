@@ -16,7 +16,9 @@ export default async function Directory({
     <SchoolPage title="Guru dan Tenaga Kependidikan" back="/profil">
       <section className={styles.vision}>
         <div className={styles.statement}>
-          <h2>Direktori sekolah</h2>
+          <h2>
+            <T text={"Direktori sekolah"} />
+          </h2>
           <p>{(await profile()).name}</p>
           {all.length > 0 && (
             <div className="staffNumbers">
@@ -26,7 +28,7 @@ export default async function Directory({
                   key={label}
                 >
                   <b>{all.filter((person) => person.group === label).length}</b>
-                  {label}
+                  <T text={label} />
                 </Link>
               ))}
             </div>
@@ -40,7 +42,11 @@ export default async function Directory({
             <Search q={q} group={group} />
             {!results.length && (
               <p>
-                Tidak ada data yang cocok. Coba kata kunci atau kategori lain.
+                <T
+                  text={
+                    "Tidak ada data yang cocok. Coba kata kunci atau kategori lain."
+                  }
+                />
               </p>
             )}
             {["Guru", "Tenaga Kependidikan"].map((type) => {
@@ -49,7 +55,7 @@ export default async function Directory({
               return (
                 <section className="staffGroup" key={type}>
                   <h2>
-                    {type} <span>({rows.length})</span>
+                    <T text={type} /> <span>({rows.length})</span>
                   </h2>
                   <div className="staffGrid">
                     {rows.map((m) => (
@@ -77,8 +83,14 @@ export default async function Directory({
           </>
         ) : (
           <div className="emptyGallery">
-            <p>Daftar guru dan tenaga kependidikan belum diterbitkan.</p>
-            <Link href="/kontak">Hubungi sekolah →</Link>
+            <p>
+              <T
+                text={"Daftar guru dan tenaga kependidikan belum diterbitkan."}
+              />
+            </p>
+            <Link href="/kontak">
+              <T text={"Hubungi sekolah →"} />
+            </Link>
           </div>
         )}
       </div>

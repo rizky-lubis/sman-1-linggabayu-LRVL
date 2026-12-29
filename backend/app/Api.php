@@ -29,10 +29,23 @@ class Api {
                 Store::save('services',$next);
                 return response()->noContent();
             }
-            if(!$actor || $actor['role']==='editor')$data=array_intersect_key($data,['docs'=>true,'open'=>true]);
+            if(!$actor || $actor['role']==='editor')$data=array_intersect_key($data,['docs'=>true,'open'=>true,'panorama'=>true]);
             if(!$actor)unset($data['log']);
             return response()->json(['version'=>$version,'state'=>(object)$data])->header('Cache-Control','private, no-store');
         });
+    }
+    public function track(Request $r):Response {
+        $this->bridge($r);
+        $code=$r->input('code');
+        abort_unless(is_string($code)&&preg_match('/^LB-[A-F0-9]{32}$/D',$code),400);
+        $status='missing';
+        foreach(Store::get('services')['students']??[] as $row){
+            if(($row['code']??null)===$code){
+                $status=$row['progress']??($row['reviewed']?'review':'new');
+                break;
+            }
+        }
+        return response()->json(['status'=>$status])->header('Cache-Control','private, no-store');
     }
     public function apply(Request $r):Response {
         $this->bridge($r);
@@ -44,11 +57,12 @@ class Api {
             $origin=trim((string)$r->input('origin'));
             $contact=preg_replace('/[ -]/','',trim((string)$r->input('contact')));
             if(empty($data['open'])||$r->input('consent')!=='yes'||$r->filled('website')||!$name||!$origin||mb_strlen($name)>100||mb_strlen($origin)>120||!preg_match('/^\+?\d{9,16}$/D',$contact)||count($students)>=1500)return response()->json(['status'=>'invalid']);
-            foreach($students as $row)if($row['contact']===$contact && mb_strtolower($row['name'])===mb_strtolower($name) && $row['origin']===$origin)return response()->json(['status'=>'received']);
-            array_unshift($students,['id'=>(string)Str::uuid(),'name'=>$name,'origin'=>$origin,'contact'=>$contact,'reviewed'=>false,'time'=>now()->toISOString()]);
+            foreach($students as $row)if($row['contact']===$contact && mb_strtolower($row['name'])===mb_strtolower($name) && $row['origin']===$origin)return response()->json(['status'=>'duplicate']);
+            $code='LB-'.strtoupper(bin2hex(random_bytes(16)));
+ array_unshift($students,['code'=>$code,'id'=>(string)Str::uuid(),'name'=>$name,'origin'=>$origin,'contact'=>$contact,'reviewed'=>false,'time'=>now()->toISOString()]);
             $data['students']=$students;
             Store::save('services',$data);
-            return response()->json(['status'=>'received']);
+            return response()->json(['status'=>$code]);
         });
     }
     public function school():Response {

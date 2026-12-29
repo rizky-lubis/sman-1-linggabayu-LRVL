@@ -26,10 +26,12 @@ export default async function Page() {
     <SchoolPage title="Penerimaan murid baru">
       <section className={styles.vision + " infoBanner"}>
         <div className={styles.statement}>
-          <h2>SPMB Sumatera Utara</h2>
+          <h2>
+            <T text={"SPMB Sumatera Utara"} />
+          </h2>
           <p>{s.name}</p>
           <div className={styles.schoolName}>
-            Jenjang SMA · NPSN <strong>{s.npsn}</strong>
+            <T text={"Jenjang SMA · NPSN"} /> <strong>{s.npsn}</strong>
           </div>
           <a className="button gold" href={portal}>
             <T text={"Buka portal SPMB Sumut ↗"} />
@@ -42,24 +44,35 @@ export default async function Page() {
       </Link>
       <div className="serviceColumns">
         <section>
-          <h2>Persiapan pendaftaran</h2>
+          <h2>
+            <T text={"Persiapan pendaftaran"} />
+          </h2>
           <ol className="admissionSteps">
             {steps.map(([title, body], i) => (
               <li key={title}>
                 <span aria-hidden="true">0{i + 1}</span>
                 <div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
+                  <h3>
+                    <T text={title} />
+                  </h3>
+                  <p>
+                    <T text={body} />
+                  </p>
                 </div>
               </li>
             ))}
           </ol>
         </section>
         <section className="serviceBox">
-          <h2>Jadwal dan persyaratan</h2>
+          <h2>
+            <T text={"Jadwal dan persyaratan"} />
+          </h2>
           <p>
-            Informasi 2026/2027 tersedia sebagai arsip. Jadwal berikutnya belum
-            dimuat di situs sekolah. Periksa tahun ajaran di portal provinsi.
+            <T
+              text={
+                "Informasi 2026/2027 tersedia sebagai arsip. Jadwal berikutnya belum dimuat di situs sekolah. Periksa tahun ajaran di portal provinsi."
+              }
+            />
           </p>
           <div className="serviceLinks">
             {[
@@ -79,8 +92,15 @@ export default async function Page() {
         </section>
       </div>
       <p className="supportLine">
-        Berkas pendaftaran hanya diunggah melalui portal provinsi. Jika
-        mengalami kendala, <Link href="/kontak">hubungi sekolah</Link>.
+        <T
+          text={
+            "Berkas pendaftaran hanya diunggah melalui portal provinsi. Jika mengalami kendala,"
+          }
+        />{" "}
+        <Link href="/kontak">
+          <T text={"hubungi sekolah"} />
+        </Link>
+        .
       </p>
     </SchoolPage>
   );

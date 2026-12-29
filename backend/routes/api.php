@@ -12,3 +12,5 @@ Route::post('manage/{resource}',[Api::class,'manage']);
 
 Route::match(['get','post'],'services',[Api::class,'services']);
 Route::post('apply',[Api::class,'apply']);
+
+Route::post('track',[Api::class,'track']);

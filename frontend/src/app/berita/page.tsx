@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { T } from "@/components/Language";
 import NewsFeed from "./NewsFeed";
 import SchoolPage from "@/components/SchoolPage";
@@ -9,6 +10,7 @@ export default async function News({
 }: {
   searchParams: Promise<{ q?: string; jenis?: string }>;
 }) {
+  const en = (await cookies()).get("school-lang")?.value === "en";
   const params = await searchParams;
   const q = String(params.q ?? "")
     .trim()
@@ -30,34 +32,42 @@ export default async function News({
     <SchoolPage title="Berita dan pengumuman">
       <form action="/berita" className="actions staffSearch" key={q + jenis}>
         <input
-          aria-label="Kata kunci"
+          aria-label={en ? "Search term" : "Kata kunci"}
           maxLength={100}
           name="q"
           type="search"
-          placeholder="Cari informasi…"
+          placeholder={en ? "Search news…" : "Cari informasi…"}
           defaultValue={q}
         />
-        <select name="jenis" aria-label="Kategori" defaultValue={jenis}>
+        <select
+          name="jenis"
+          aria-label={en ? "Category" : "Kategori"}
+          defaultValue={jenis}
+        >
           <option value="">
             <T text={"Semua kategori"} />
           </option>
-          <option>
+          <option value="Pengumuman">
             <T text={"Pengumuman"} />
           </option>
-          <option>
+          <option value="Prestasi">
             <T text={"Prestasi"} />
           </option>
-          <option>
+          <option value="Ekstrakurikuler">
             <T text={"Ekstrakurikuler"} />
           </option>
-          <option>
+          <option value="Berita">
             <T text={"Berita"} />
           </option>
         </select>
         <button>
           <T text={"Cari"} />
         </button>
-        {(jenis || q) && <Link href="/berita">Atur ulang</Link>}
+        {(jenis || q) && (
+          <Link href="/berita">
+            <T text={"Atur ulang"} />
+          </Link>
+        )}
       </form>
       {posts.length ? (
         <NewsFeed posts={posts} />

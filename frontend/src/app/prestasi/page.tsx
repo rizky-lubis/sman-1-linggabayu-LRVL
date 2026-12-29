@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import SchoolCollection from "@/components/SchoolCollection";
@@ -10,6 +11,7 @@ export default async function Prestasi({
 }: {
   searchParams: Promise<{ q?: string; tahun?: string; tingkat?: string }>;
 }) {
+  const en = (await cookies()).get("school-lang")?.value === "en";
   const params = await searchParams;
   const q = String(params.q ?? "")
       .trim()
@@ -39,21 +41,37 @@ export default async function Prestasi({
             type="search"
             defaultValue={q}
             maxLength={100}
-            aria-label="Cari siswa atau perlombaan"
-            placeholder="Cari siswa atau perlombaan"
+            aria-label={
+              en
+                ? "Search students or competitions"
+                : "Cari siswa atau perlombaan"
+            }
+            placeholder={
+              en
+                ? "Search students or competitions"
+                : "Cari siswa atau perlombaan"
+            }
           />
-          <select name="tahun" aria-label="Tahun" defaultValue={tahun}>
-            <option value="">Semua tahun</option>
+          <select
+            name="tahun"
+            aria-label={en ? "Year" : "Tahun"}
+            defaultValue={tahun}
+          >
+            <option value="">
+              <T text={"Semua tahun"} />
+            </option>
             {[...new Set(all.map((a) => a.date.slice(0, 4)))].map((v) => (
               <option key={v}>{v}</option>
             ))}
           </select>
           <select
             name="tingkat"
-            aria-label="Tingkat perlombaan"
+            aria-label={en ? "Competition level" : "Tingkat perlombaan"}
             defaultValue={tingkat}
           >
-            <option value="">Semua tingkat</option>
+            <option value="">
+              <T text={"Semua tingkat"} />
+            </option>
             {[...new Set(all.map((a) => a.level))].sort().map((v) => (
               <option key={v}>{v}</option>
             ))}
@@ -61,7 +79,11 @@ export default async function Prestasi({
           <button>
             <T text={"Cari"} />
           </button>
-          {(q || tahun || tingkat) && <Link href="/prestasi">Atur ulang</Link>}
+          {(q || tahun || tingkat) && (
+            <Link href="/prestasi">
+              <T text={"Atur ulang"} />
+            </Link>
+          )}
         </form>
       )}
       {items.length ? (
@@ -69,11 +91,17 @@ export default async function Prestasi({
       ) : (
         <div className="emptyGallery">
           {all.length ? (
-            <p>Tidak ada prestasi yang cocok. Coba ubah pencarian.</p>
+            <p>
+              <T text={"Tidak ada prestasi yang cocok. Coba ubah pencarian."} />
+            </p>
           ) : (
             <>
-              <p>Belum ada prestasi yang diterbitkan.</p>
-              <Link href="/kontak">Kirim informasi prestasi ke sekolah →</Link>
+              <p>
+                <T text={"Belum ada prestasi yang diterbitkan."} />
+              </p>
+              <Link href="/kontak">
+                <T text={"Kirim informasi prestasi ke sekolah →"} />
+              </Link>
             </>
           )}
         </div>

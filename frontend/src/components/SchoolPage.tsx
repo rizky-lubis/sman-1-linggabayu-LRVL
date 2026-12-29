@@ -32,7 +32,7 @@ export default function SchoolPage({
           </Link>
           {news && (
             <Link href={"/berita?jenis=" + news}>
-              <T text={"Berita"} /> {news.toLocaleLowerCase("id")} →
+              <T text={"Berita " + news.toLocaleLowerCase("id")} /> →
             </Link>
           )}
         </div>

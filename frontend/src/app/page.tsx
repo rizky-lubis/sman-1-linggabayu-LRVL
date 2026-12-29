@@ -53,7 +53,9 @@ function Stories({
             )}
             <div className="storyText" data-lead={i === 0}>
               <div>
-                <small>{p.category}</small>
+                <small>
+                  <T text={p.category} />
+                </small>
                 <time dateTime={p.date}>{dateLabel(p.date)}</time>
               </div>
               <h3>{p.title}</h3>
@@ -93,7 +95,9 @@ export default async function Home() {
               s.name
             )}
           </h1>
-          <p>{s.motto}</p>
+          <p>
+            <T text={s.motto} />
+          </p>
           <div className="campusActions">
             <Link href="/profil">
               <T text={"Profil sekolah"} /> <span aria-hidden>→</span>

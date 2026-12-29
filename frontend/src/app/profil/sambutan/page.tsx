@@ -51,14 +51,18 @@ export default async function Page() {
         {school.principal && (
           <div className={styles.signature}>
             <strong>{school.principal}</strong>
-            <span>Kepala {school.name}</span>
+            <span>
+              <T text={"Kepala"} /> {school.name}
+            </span>
           </div>
         )}
         <div className={styles.links}>
           <Link href="/berita">
             <T text={"Kabar sekolah →"} />
           </Link>
-          <Link href="/kontak">Hubungi sekolah →</Link>
+          <Link href="/kontak">
+            <T text={"Hubungi sekolah →"} />
+          </Link>
         </div>
       </div>
     </article>

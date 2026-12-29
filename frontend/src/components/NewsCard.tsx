@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Image from "next/image";
 import { media } from "@/data/media";
 import { photoUrl } from "@/data/photos";
@@ -19,7 +20,9 @@ export async function List({ posts }: { posts: Post[] }) {
           />
         )}
         <span style={{ flex: 1 }}>
-          <small>{p.category}</small>{" "}
+          <small>
+            <T text={p.category} />
+          </small>{" "}
           <time dateTime={p.date}>{dateLabel(p.date)}</time>
           <strong>{p.title}</strong>
         </span>
@@ -27,6 +30,8 @@ export async function List({ posts }: { posts: Post[] }) {
       </Link>
     ))
   ) : (
-    <p>Belum ada tulisan untuk ditampilkan.</p>
+    <p>
+      <T text={"Belum ada tulisan untuk ditampilkan."} />
+    </p>
   );
 }

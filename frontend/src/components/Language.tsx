@@ -150,6 +150,138 @@ const english: Record<string, string> = {
   "Foto berikutnya": "Next photo",
   "Kembali ke beranda": "Back to home",
 };
+Object.assign(english, {
+  "Halaman tidak ditemukan": "Page not found",
+  "Alamat halaman mungkin sudah berubah. Gunakan pencarian untuk menemukan informasi yang Anda perlukan.":
+    "The address may have changed. Use search to find the information you need.",
+  "Cari informasi": "Search the site",
+  "Minggu dan libur nasional": "Sundays and national holidays",
+  "Sumber dan cakupan kalender": "Calendar sources and coverage",
+  "Jadwal SMA mengikuti": "The high school schedule follows the",
+  "kalender pendidikan Sumatera Utara 2026/2027":
+    "North Sumatra academic calendar for 2026/2027",
+  ". Rentang asesmen menunjukkan periode pelaksanaan. Jadwal tiap kelas mengikuti pengumuman sekolah.":
+    ". Assessment dates indicate a time window. Check school announcements for the class schedule.",
+  "Libur nasional dan cuti bersama mengacu pada SKB 3 Menteri":
+    "National holidays and collective leave follow the joint ministerial decrees for",
+  dan: "and",
+  ". Hari peringatan tidak otomatis menjadi hari libur.":
+    ". Observances are not necessarily days off.",
+  "· WIB": "· WIB",
+  "Hari libur nasional dan peringatan tersedia untuk 2026 dan 2027.":
+    "National holidays and observances are available for 2026 and 2027.",
+  "+ Google Calendar": "+ Google Calendar",
+  "Lihat seluruh bulan": "View the full month",
+  Agenda: "Calendar",
+  "Belum ada tulisan untuk ditampilkan.": "No articles to display yet.",
+  "Atur ulang": "Reset",
+  "Tidak ada kegiatan yang cocok. Coba kata kunci lain.":
+    "No activities match. Try another search.",
+  "Daftar ekstrakurikuler belum diterbitkan.":
+    "The list of clubs is not available yet.",
+  "Hubungi sekolah": "Contact the school",
+  "Informasi fasilitas sekolah belum diterbitkan.":
+    "Information about facilities is not available yet.",
+  "Baca kabar sekolah": "Read school news",
+  "Direktori sekolah": "School directory",
+  "Tidak ada data yang cocok. Coba kata kunci atau kategori lain.":
+    "No results. Try another keyword or category.",
+  "Daftar guru dan tenaga kependidikan belum diterbitkan.":
+    "The staff directory is not available yet.",
+  "Kebijakan privasi": "Privacy policy",
+  "Pengunjung dapat membaca informasi tanpa akun. Kata kunci pencarian masuk ke alamat halaman dan dapat tercatat pada log server. Hindari memasukkan data pribadi.":
+    "Visitors can browse without an account. Search terms appear in the URL and may be recorded in server logs. Avoid entering personal information.",
+  "Formulir kontak membuka aplikasi email di perangkat Anda. Situs tidak menyimpan isi formulir. Jika Anda mengirim email, sekolah menerima alamat pengirim dan isi pesan melalui layanan email.":
+    "The contact form opens your email app. The site does not store your message. If you send an email, the school receives your address and message through its email service.",
+  "Untuk menghitung pengunjung dan tampilan halaman, situs menyimpan kode acak harian di browser. Server mencatat sidik kode hari berjalan dan ringkasan hingga 30 hari tanpa alamat IP atau riwayat halaman dalam statistik. Statistik menghormati pengaturan Do Not Track. Pilihan tema tersimpan di browser Anda.":
+    "To count visitors and page views, the site stores a daily random code in your browser. The server keeps a fingerprint of the current day's code and up to 30 days of totals without IP addresses or browsing history in the statistics. Analytics respects Do Not Track. Your browser stores your theme preference.",
+  "Pengelola menggunakan cookie sesi selama satu jam. Situs eksternal, termasuk Google Maps dan SPMB, memiliki kebijakan masing-masing.":
+    "Administrators use a one-hour session cookie. External sites, including Google Maps and the admissions portal, have their own policies.",
+  Subjek: "Subject",
+  Pesan: "Message",
+  "Hindari mencantumkan NIK, nomor kartu keluarga, atau data pribadi siswa. Tekan Kirim di aplikasi email untuk menyelesaikan pengiriman. Jika aplikasi tidak terbuka, salin pesan dan alamat email sekolah.":
+    "Do not include national ID numbers, family card numbers or student personal data. Press Send in your email app. If it does not open, copy the message and school email address.",
+  "Buka aplikasi email": "Open email app",
+  "Buka Google Maps": "Open Google Maps",
+  "Email sekolah": "School email",
+  "Kegiatan di Facebook": "Activities on Facebook",
+  "Kirim pesan": "Send a message",
+  "SPMB Sumatera Utara": "North Sumatra admissions",
+  "Jenjang SMA · NPSN": "Senior high school · NPSN",
+  "Persiapan pendaftaran": "Preparing to apply",
+  "Jadwal dan persyaratan": "Dates and requirements",
+  "Informasi 2026/2027 tersedia sebagai arsip. Jadwal berikutnya belum dimuat di situs sekolah. Periksa tahun ajaran di portal provinsi.":
+    "The 2026/2027 information is archived. The next schedule has not been posted. Check the academic year on the provincial portal.",
+  "Berkas pendaftaran hanya diunggah melalui portal provinsi. Jika mengalami kendala,":
+    "Only upload application documents through the provincial portal. If you need help,",
+  "hubungi sekolah": "contact the school",
+  "Semua tahun": "All years",
+  "Semua tingkat": "All levels",
+  "Tidak ada prestasi yang cocok. Coba ubah pencarian.":
+    "No achievements match. Try a different search.",
+  "Belum ada prestasi yang diterbitkan.":
+    "No achievements have been posted yet.",
+  "Kirim informasi prestasi ke sekolah": "Submit an achievement",
+  "Data Kemendikdasmen": "Ministry of Education data",
+  "Lokasi dan kontak": "Location and contact",
+  "Ketentuan penggunaan": "Terms of use",
+  "Periksa tanggal pengumuman dan tahun ajaran sebelum menggunakan informasi di situs ini. Untuk pendaftaran murid, ikuti petunjuk pada":
+    "Check announcement dates and the academic year before using this information. For admissions, follow the instructions on the",
+  "portal SPMB provinsi": "provincial admissions portal",
+  "Jangan mengirimkan dokumen pribadi siswa melalui formulir email. Silakan":
+    "Do not send personal student documents by email. Please",
+  "laporkan informasi yang perlu dikoreksi":
+    "report information that needs correction",
+  min: "min",
+  Kepala: "Principal",
+  "Arsip sekolah": "School archives",
+  "Arsip sejarah sekolah belum tersedia di situs ini. Alumni yang memiliki dokumentasi atau catatan sejarah dapat":
+    "The school history is not yet available here. Alumni with photographs or records can",
+  "menghubungi sekolah": "contact the school",
+  "untuk membantu melengkapinya.": "to help complete the archive.",
+  SPMB: "Admissions",
+  "Baca sambutan": "Read the welcome",
+  "Bagikan tulisan": "Share article",
+  Guru: "Teachers",
+  "Tenaga Kependidikan": "Support staff",
+  "Periksa jalur dan jadwal": "Check pathways and dates",
+  "Pilih tahun ajaran dan jalur pendaftaran di portal SPMB Sumatera Utara. Periksa tanggal pendaftaran dan persyaratan tiap jalur.":
+    "Select the academic year and admission pathway on the North Sumatra portal. Check the dates and requirements for your pathway.",
+  "Temukan sekolah": "Find the school",
+  "Pilih jenjang SMA, lalu cocokkan nama sekolah dan NPSN sebelum menentukan pilihan.":
+    "Choose senior high school (SMA). Verify the school name and ID before selecting it.",
+  "Unggah dokumen": "Upload documents",
+  "Ikuti petunjuk di portal provinsi. Simpan bukti pendaftaran untuk memeriksa hasil seleksi.":
+    "Follow the provincial portal’s instructions. Keep your receipt to check admission results.",
+  "Agenda harian": "Daily calendar",
+  "Agenda bulanan": "Monthly calendar",
+  "Tidak ada kegiatan terjadwal": "No events scheduled",
+  "Belum ada jadwal kegiatan": "No events listed",
+  "Pilih tanggal lain atau lihat seluruh agenda bulan ini.":
+    "Select another date or view the entire month.",
+  "Jadwal bulan ini akan tampil setelah diumumkan oleh sekolah.":
+    "This month’s schedule will appear once the school publishes it.",
+  "Layanan sekolah": "School services",
+  "Maju Bersama, Hebat Semua": "Together we grow, together we excel",
+  "Gunakan kode pribadi untuk memeriksa status prapendaftaran. Sekolah menyimpan nama, asal sekolah, nomor wali dan status sampai pengelola menghapusnya. Pengaturan bahasa, tampilan dan notifikasi tersimpan di perangkat Anda.":
+    "Use your private reference to check pre-registration. The school stores the name, previous school, guardian’s number and status until an administrator deletes the record. Your device stores language, display and notification preferences.",
+});
+Object.assign(english, {
+  "Guru dan Tenaga Kependidikan": "Teachers and staff",
+  Pramuka: "Scouts",
+  "Berita prestasi": "Achievement news",
+  "Berita ekstrakurikuler": "Club news",
+  "Agenda harian": "Daily calendar",
+  "Agenda bulanan": "Monthly calendar",
+  "Tidak ada kegiatan terjadwal": "No events scheduled",
+  "Belum ada jadwal kegiatan": "No events listed",
+  "Pilih tanggal lain atau lihat seluruh agenda bulan ini.":
+    "Choose a different day or view the entire month.",
+  "Jadwal bulan ini akan tampil setelah diumumkan oleh sekolah.":
+    "Events will appear once published by the school.",
+});
+english["Gunakan kode pada pengiriman pertama atau hubungi sekolah."] =
+  "Use your original tracking code or contact the school.";
 const Language = createContext(false);
 export function LanguageProvider({
   en,

@@ -28,7 +28,11 @@ export default async function Principal({
           <T text={"Kepala sekolah"} />
         </small>
         {name && <strong>{name}</strong>}
-        {summary && <Link href="/profil/sambutan">Baca sambutan →</Link>}
+        {summary && (
+          <Link href="/profil/sambutan">
+            <T text={"Baca sambutan →"} />
+          </Link>
+        )}
       </div>
     </div>
   );

@@ -63,13 +63,33 @@ export default async function Home() {
   const upcoming = (await events()).find((e) => e.date >= today());
   const posts = await publishedPosts();
   const s = await profile();
+  const nameParts = s.name.match(/^(.+?\d+)\s+(.+)$/);
   const { hero, photos, about } = await media();
   const livePhotos = new Set(photos.map((p) => p.id));
   const student = (p: Post) =>
     p.category === "Prestasi" || p.category === "Ekstrakurikuler";
   return (
     <>
-      <section className="hero">
+      <section className="campusHero">
+        <div className="campusIntro">
+          <div className="campusKicker">Selamat datang di</div>
+          <h1>
+            {nameParts ? (
+              <>
+                {nameParts[1]} <em>{nameParts[2]}</em>
+              </>
+            ) : (
+              s.name
+            )}
+          </h1>
+          <p>{s.motto}</p>
+          <div className="campusActions">
+            <Link href="/profil">
+              Profil sekolah <span aria-hidden>→</span>
+            </Link>
+            <Link href="/berita">Lihat berita</Link>
+          </div>
+        </div>
         <CampusSlides
           slides={[
             { src: hero ? photoUrl(hero) : defaults.hero, title: s.name },
@@ -78,24 +98,6 @@ export default async function Home() {
               .map((p) => ({ src: photoUrl(p.id), title: p.title })),
           ]}
         />
-        <div className="welcome wrap">
-          <div className="location">
-            {s.village} · {s.region}
-          </div>
-          <h1>
-            <span>Selamat datang di</span>
-            <strong style={{ fontWeight: "inherit" }}>{s.name}</strong>
-          </h1>
-          <p className="motto">{s.motto}</p>
-          <div className="actions">
-            <Link className="button gold" href="/profil">
-              Profil sekolah <span aria-hidden>→</span>
-            </Link>
-            <Link className="button outline" href="/berita">
-              Lihat berita
-            </Link>
-          </div>
-        </div>
       </section>
       <div
         role="navigation"

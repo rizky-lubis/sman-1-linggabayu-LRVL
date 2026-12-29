@@ -1,9 +1,11 @@
+import Link from "next/link";
 import Counter from "@/components/Counter";
 import { Motion } from "@/components/Experience";
 import "./globals.css";
 import "./enhancements.css";
 import "./office.css";
 import "./identity.css";
+import "./campus.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { profile } from "@/data/profile";
@@ -51,6 +53,29 @@ export default async function Layout({
         <a className="skip" href="#isi">
           Lewati navigasi
         </a>
+
+        <div className="schoolStrip">
+          <div className="wrap">
+            <span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.6" />
+              </svg>
+              {school.village}, {school.region}
+            </span>
+            <Link href="/agenda">Kalender sekolah</Link>
+            <Link href="/berita?jenis=Pengumuman">Pengumuman</Link>
+            <Link href="/kontak">Hubungi kami ↗</Link>
+          </div>
+        </div>
         <Navbar logo={logo} name={school.name} region={school.region} />
         <Counter />
         <Motion />

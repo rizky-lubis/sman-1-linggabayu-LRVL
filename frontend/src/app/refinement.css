@@ -270,3 +270,9 @@ footer :focus-visible {
     font-size: 23px;
   }
 }
+.trackBox [role="status"]:empty {
+  background: none;
+  padding: 0;
+  border: 0;
+  margin: 16px 0 0;
+}

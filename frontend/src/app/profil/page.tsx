@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import CampusPhoto from "@/components/CampusPhoto";
 import Principal from "@/components/Principal";
 import SchoolPage from "@/components/SchoolPage";
@@ -15,20 +16,28 @@ export default async function Page() {
           <p>{s.name}</p>
           <div className={styles.schoolName}>{s.address}</div>
           <div className={styles.years}>
-            <Link href="/profil/visi-misi">Visi dan misi</Link>
-            <Link href="/profil/sejarah">Sejarah sekolah</Link>
+            <Link href="/profil/visi-misi">
+              <T text={"Visi dan misi"} />
+            </Link>
+            <Link href="/profil/sejarah">
+              <T text={"Sejarah sekolah"} />
+            </Link>
           </div>
         </div>
         <CampusPhoto section="about" />
       </section>
       <div className="profileColumns">
         <section>
-          <h2>Tentang sekolah</h2>
+          <h2>
+            <T text={"Tentang sekolah"} />
+          </h2>
           <p className="proseProfile">{s.description}</p>
           <Principal name={s.principal} summary />
         </section>
         <section>
-          <h2>Identitas sekolah</h2>
+          <h2>
+            <T text={"Identitas sekolah"} />
+          </h2>
           <dl>
             {Object.entries({
               NPSN: s.npsn,
@@ -53,8 +62,12 @@ export default async function Page() {
         </section>
       </div>
       <div className={styles.links}>
-        <Link href="/guru">Guru dan tenaga kependidikan →</Link>
-        <Link href="/fasilitas">Fasilitas sekolah →</Link>
+        <Link href="/guru">
+          <T text={"Guru dan tenaga kependidikan →"} />
+        </Link>
+        <Link href="/fasilitas">
+          <T text={"Fasilitas sekolah →"} />
+        </Link>
         <Link href="/kontak">Lokasi dan kontak →</Link>
       </div>
     </SchoolPage>

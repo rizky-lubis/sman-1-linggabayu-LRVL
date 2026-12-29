@@ -1,0 +1,457 @@
+/* School services and visitor controls */
+header .bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  width: 42px;
+  height: 44px;
+  flex: none;
+  border: none;
+  border-radius: 50%;
+}
+header .bell:hover {
+  background: var(--light);
+}
+.bell[data-new="true"]::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #eea91a;
+  border: 2px solid var(--surface);
+}
+.schoolTools {
+  color: var(--ink);
+  background: var(--surface);
+  width: min(92vw, 460px);
+  max-height: 86dvh;
+  padding: clamp(18px, 4vw, 30px);
+  border: 0;
+  border-top: 4px solid var(--gold);
+  border-radius: 10px;
+  text-align: left;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.schoolTools::backdrop {
+  background: #02172fc4;
+}
+.schoolTools h2 {
+  font: 600 23px/1.2 var(--editorial);
+  margin: 18px 0;
+}
+.schoolTools a,
+.schoolTools label {
+  display: block;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.schoolTools button.secondary {
+  font-size: 13px;
+  padding: 9px 12px;
+  margin: 8px 0;
+}
+.schoolTools button:first-child {
+  float: right;
+}
+.schoolTools select {
+  width: 100%;
+}
+.schoolTools label input,
+.serviceAdmin input[type="checkbox"],
+.admitBox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  vertical-align: middle;
+  accent-color: var(--primary);
+}
+.megaIntro {
+  display: none;
+}
+@media (min-width: 1091px) {
+  header .wrap {
+    gap: 12px;
+  }
+  header .bell {
+    order: 2;
+  }
+  #nav .dropdown {
+    width: 600px;
+    left: 50%;
+    transform: translateX(-53%);
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 170px 1fr 1fr;
+    gap: 6px;
+    align-items: stretch;
+    max-height: 72vh;
+    overflow: auto;
+  }
+  #nav .dropdown a {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 13px 10px;
+    overflow-wrap: anywhere;
+  }
+  #nav .dropdown a:hover {
+    background: var(--light);
+  }
+  #nav .megaIntro {
+    display: flex;
+    align-items: end;
+    color: white;
+    grid-row: 1/5;
+    padding: 18px;
+    background:
+      linear-gradient(0deg, #052955 4%, #05295545),
+      url("/kelas.webp") center/cover;
+    border-radius: 8px;
+    font: 550 24px/1.2 var(--editorial);
+    border-bottom: 4px solid var(--gold);
+  }
+  #nav .group:nth-child(4) .dropdown {
+    transform: translateX(-64%);
+  }
+}
+@media (max-width: 1090px) {
+  header .wrap {
+    gap: 2px;
+  }
+  header .bell {
+    margin-left: auto;
+  }
+  header .openSearch {
+    margin-left: 0;
+  }
+}
+@media (max-width: 420px) {
+  header .wrap {
+    width: 94%;
+  }
+  header .bell,
+  header .openSearch {
+    width: 38px;
+  }
+  header .brand {
+    font-size: 12px;
+  }
+  header .brand small {
+    font-size: 8px;
+  }
+  header .brand .schoolCrest {
+    width: 40px;
+  }
+  header .menu {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 353px) {
+  header .brand {
+    font-size: 11px;
+    column-gap: 3px;
+  }
+  header .brand .schoolCrest {
+    width: 34px;
+  }
+  header .brand small {
+    letter-spacing: 0.06em;
+  }
+  header .menu {
+    font-size: 0;
+    gap: 0;
+    min-width: 40px;
+    justify-content: center;
+  }
+}
+html.access0
+  #isi
+  :is(p, li, label, input, select, textarea, .storyText p, .caption strong),
+html.access0 .schoolTools label {
+  font-size: max(1.18rem, 19px);
+  line-height: 1.75;
+}
+html.access1 {
+  --ink: #001839;
+  --body: #001839;
+  --primary: #003b7c;
+  --line: #57728d;
+  --surface: white;
+  --light: #eaf4ff;
+}
+html.access1[data-theme="dark"] {
+  --ink: white;
+  --body: white;
+  --primary: #b2ecff;
+  --surface: #000;
+  --line: #b4d0ed;
+  --light: #0a2135;
+}
+html.access1 body {
+  background: var(--surface);
+  color: var(--ink);
+}
+html.access1 a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.access1 :focus-visible {
+  outline: 4px double #d88900;
+}
+html.access2,
+html.access2 *,
+html.access2 *::before,
+html.access2 *::after {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+}
+.serviceLink,
+.calendarDownload {
+  display: inline-block;
+  margin: 12px 0 22px;
+  padding: 13px 18px;
+  background: var(--light);
+  border-left: 3px solid var(--gold);
+  overflow-wrap: anywhere;
+}
+.serviceAdmin section,
+.docList {
+  margin: 32px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  overflow-wrap: anywhere;
+}
+.serviceAdmin form,
+.admitBox form {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  justify-items: start;
+  margin: 18px 0;
+  max-width: 100%;
+}
+.serviceAdmin label,
+.admitBox label {
+  width: 100%;
+  font-weight: 600;
+}
+.serviceAdmin :is(label input:not([type="checkbox"]), input[type="search"]),
+.admitBox label input:not([type="checkbox"]) {
+  display: block;
+  margin-top: 8px;
+  max-width: 100%;
+  width: 100%;
+}
+.serviceAdmin details,
+.serviceAdmin #log > div,
+.docList a {
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.serviceAdmin summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.serviceNav,
+.tourStops {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.assetWall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(144px, 100%), 1fr));
+  gap: 18px;
+  font-size: 13px;
+}
+.assetWall img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  margin-bottom: 8px;
+  border-radius: 5px;
+}
+.chartBars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin: 10px 0;
+}
+.chartBars button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  height: 144px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  min-width: 0;
+  border: 0;
+}
+.chartBars button[aria-pressed="true"] {
+  background: var(--light);
+  color: var(--primary);
+}
+.chartBars i {
+  display: block;
+  width: 60%;
+  background: var(--primary);
+  border-radius: 3px;
+}
+.chartBars [aria-pressed="true"] i {
+  background: var(--gold);
+}
+.admitBox {
+  max-width: 740px;
+  border-top: 3px solid var(--gold);
+  background: var(--light);
+  padding: clamp(20px, 4vw, 52px);
+}
+.tourStage {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  background: var(--marine);
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tourStage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-height: 70vh;
+  min-height: 360px;
+}
+.tourStage > div {
+  padding: clamp(24px, 3.3vw, 54px);
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+#isi .tourStage h2 {
+  font: 540 clamp(28px, 3vw, 46px)/1.1 var(--editorial);
+  color: white;
+  margin: 18px 0;
+}
+#isi .tourStage p {
+  color: #e7f3ff;
+}
+.tourStage small {
+  color: var(--gold);
+}
+.tourStage button,
+.tourStops button {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--light);
+  border-radius: 5px;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.tourStage button {
+  margin: 6px 8px 0 0;
+}
+.tourStage button:hover,
+.tourStops button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--marine);
+}
+.tourStops {
+  margin: 24px 0 36px;
+}
+#isi .photoAlbum .tile {
+  border-radius: 8px;
+}
+#isi .photoAlbum .tile .caption strong {
+  font: 550 clamp(23px, 2.25vw, 38px)/1.14 var(--editorial);
+  letter-spacing: -0.025em;
+}
+#isi .photoAlbum .tile:first-child .caption strong {
+  font-size: clamp(28px, 3vw, 48px);
+}
+#isi .articleHero {
+  border-radius: 4px;
+  background: var(--marine);
+  border-bottom: 4px solid var(--gold);
+}
+#isi .articleHero h1 {
+  max-width: 26ch;
+  font-size: clamp(32px, 4vw, 64px);
+}
+#isi .articleBody > p:first-of-type {
+  font: 480 clamp(20px, 2vw, 25px)/1.58 var(--editorial);
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .tourStage {
+    grid-template-columns: 100%;
+  }
+  .tourStage img {
+    min-height: 0;
+    height: auto;
+    max-height: 56vh;
+  }
+  .tourStage button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  #isi .photoAlbum .tile:not(:first-child) {
+    aspect-ratio: 1.25;
+  }
+  #isi .photoAlbum .tile:not(:first-child) .caption strong {
+    font-size: 21px;
+  }
+  .serviceAdmin form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.schoolTools label {
+  display: flex;
+  align-items: center;
+}
+.schoolTools label input[type="checkbox"],
+.serviceAdmin input[type="checkbox"],
+.admitBox input[type="checkbox"] {
+  display: inline-block;
+  flex: none;
+  margin: 0 12px 0 0;
+}
+.schoolStrip .languageShortcut {
+  background: transparent;
+  color: var(--gold);
+  padding: 6px 0 6px 16px;
+  font-size: 12px;
+  border: 0;
+}
+.schoolStrip .languageShortcut:hover {
+  text-decoration: underline;
+}
+@media (prefers-color-scheme: dark) {
+  html.access1:not([data-theme="light"]) {
+    --ink: white;
+    --body: white;
+    --primary: #b2ecff;
+    --surface: #000;
+    --line: #b4d0ed;
+    --light: #0a2135;
+  }
+}

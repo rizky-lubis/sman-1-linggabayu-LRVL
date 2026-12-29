@@ -1,4 +1,5 @@
 "use server";
+import { audit } from "@/data/services";
 import { authorized } from "../actions";
 import { changeMedia } from "@/data/media";
 import { redirect } from "next/navigation";
@@ -8,6 +9,7 @@ export async function updateMedia(data: FormData) {
   let status;
   try {
     status = await changeMedia(data);
+    await audit("media", status, data);
   } catch {
     status = "disk";
   }

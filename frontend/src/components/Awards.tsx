@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Image from "next/image";
 import Link from "next/link";
 import { achievements, type Achievement } from "@/data/media";
@@ -9,10 +10,16 @@ export async function LatestAwards() {
   if (!items.length) return null;
   return (
     <section className="wrap stories">
-      <small>Pencapaian</small>
+      <small>
+        <T text={"Pencapaian"} />
+      </small>
       <div className="heading">
-        <h2>Prestasi siswa</h2>
-        <Link href="/prestasi">Semua prestasi →</Link>
+        <h2>
+          <T text={"Prestasi siswa"} />
+        </h2>
+        <Link href="/prestasi">
+          <T text={"Semua prestasi →"} />
+        </Link>
       </div>
       <Awards items={items} />
     </section>

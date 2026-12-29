@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import CampusPhoto from "@/components/CampusPhoto";
 import Link from "next/link";
 import { profile } from "@/data/profile";
@@ -21,8 +22,12 @@ export default async function Page() {
   return (
     <article className={"wrap " + styles.page}>
       <div className={styles.intro}>
-        <Link href="/profil">← Profil sekolah</Link>
-        <h1>Sejarah sekolah</h1>
+        <Link href="/profil">
+          <T text={"← Profil sekolah"} />
+        </Link>
+        <h1>
+          <T text={"Sejarah sekolah"} />
+        </h1>
       </div>
       <section className={styles.vision}>
         <div className={styles.statement}>

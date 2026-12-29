@@ -7,6 +7,7 @@ export type Post = {
   category: "Berita" | "Pengumuman" | "Prestasi" | "Ekstrakurikuler";
   date: string;
   published: boolean;
+  publishAt?: string;
   source?: string;
   photoId?: string;
   version: string;
@@ -14,8 +15,13 @@ export type Post = {
 
 export async function publishedPosts() {
   return (await publicSite()).posts
-    .filter((p) => p.published)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .filter(
+      (p) =>
+        p.published && (!p.publishAt || Date.parse(p.publishAt) <= Date.now()),
+    )
+    .sort((a, b) =>
+      (b.publishAt ?? b.date).localeCompare(a.publishAt ?? a.date),
+    );
 }
 
 export function dateLabel(date: string) {

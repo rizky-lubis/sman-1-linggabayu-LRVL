@@ -1,4 +1,5 @@
 "use server";
+import { audit } from "@/data/services";
 import { endSession } from "@/data/api";
 import { redirect } from "next/navigation";
 import { allowed, authenticate } from "@/data/access";
@@ -21,10 +22,12 @@ export async function logout() {
   redirect("/admin");
 }
 export async function save(data: FormData) {
-  if (!(await allowed(data.get("action") === "delete" ? "admin" : "editor"))) redirect("/admin?status=gagal");
+  if (!(await allowed(data.get("action") === "delete" ? "admin" : "editor")))
+    redirect("/admin?status=gagal");
   let status;
   try {
     status = await savePost(data);
+    await audit("Berita", status, data);
   } catch {
     status = "disk";
   }

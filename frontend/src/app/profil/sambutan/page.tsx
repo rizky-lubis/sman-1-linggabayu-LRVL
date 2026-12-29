@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 import Image from "next/image";
 import { profile } from "@/data/profile";
@@ -15,12 +16,18 @@ export default async function Page() {
   return (
     <article className={"wrap " + styles.page}>
       <div className={styles.intro}>
-        <Link href="/profil">← Profil sekolah</Link>
-        <h1>Sambutan kepala sekolah</h1>
+        <Link href="/profil">
+          <T text={"← Profil sekolah"} />
+        </Link>
+        <h1>
+          <T text={"Sambutan kepala sekolah"} />
+        </h1>
       </div>
       <section className={styles.vision} aria-label="Kepala sekolah">
         <div className={styles.statement}>
-          <h2>Kepala sekolah</h2>
+          <h2>
+            <T text={"Kepala sekolah"} />
+          </h2>
           <p>{school.principal}</p>
           <div className={styles.schoolName}>{school.name}</div>
         </div>
@@ -48,7 +55,9 @@ export default async function Page() {
           </div>
         )}
         <div className={styles.links}>
-          <Link href="/berita">Kabar sekolah →</Link>
+          <Link href="/berita">
+            <T text={"Kabar sekolah →"} />
+          </Link>
           <Link href="/kontak">Hubungi sekolah →</Link>
         </div>
       </div>

@@ -60,14 +60,22 @@ class Editor {
         $v=$this->fields(['title'=>150,'body'=>15000,'category'=>30]);
         $action=$this->f('action');
         if(!$v||!in_array($v['category'],['Berita','Pengumuman','Prestasi','Ekstrakurikuler'])||!in_array($action,['publish','draft']))return 'invalid';
-        $photo=$this->r->has('photoId')?$this->f('photoId'):($old['photoId']??'');
+        $schedule=$this->f('publishAt');
+ if($schedule && $action==='publish'){
+ $time=\DateTimeImmutable::createFromFormat('!Y-m-d\TH:i',$schedule,new \DateTimeZone('Asia/Jakarta'));
+ if(!$time||$time->format('Y-m-d\TH:i')!==$schedule)return 'invalid';
+ $v['publishAt']=$time->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.000\Z');
+ $v['date']=$time->format('Y-m-d');
+ }
+ $photo=$this->r->has('photoId')?$this->f('photoId'):($old['photoId']??'');
         if($photo&&!in_array($photo,array_column(Store::get('media')['photos'],'id'),true))return 'invalid';
         $v+=['slug'=>$slug?:substr(Str::slug($v['title']),0,55).'-'.substr($this->uuid(),0,8),
             'version'=>$this->uuid(),'published'=>$action==='publish','date'=>($old['published']??false)?$old['date']:Store::today()];
         if($photo)$v['photoId']=$photo;
         if(isset($old['source']))$v['source']=$old['source'];
         Store::save('posts',[$v,...array_values(array_filter($posts,fn($x)=>$x['slug']!==$slug))]);
-        return $v['published']?'terbit':'draf';
+        if(($v['publishAt']??'')>gmdate('Y-m-d\TH:i:s.000\Z'))return 'scheduled';
+ return $v['published']?'terbit':'draf';
     }
     public function office(string $type):string {
         $rows=Store::get($type);

@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import styles from "../../profil/profile.module.css";
 import "@/components/information.css";
 import ShareArticle from "@/components/ShareArticle";
@@ -24,15 +25,27 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Detail(props: Props) {
   const post = await get(props);
+  const related = (await publishedPosts())
+    .filter((p) => p.slug !== post.slug)
+    .sort(
+      (a, b) =>
+        Number(b.category === post.category) -
+        Number(a.category === post.category),
+    )
+    .slice(0, 3);
   const photo = post.photoId
     ? (await media()).photos.find((p) => p.id === post.photoId)
     : undefined;
   return (
     <article className={"wrap " + styles.page}>
-      <Link href="/berita">← Berita dan pengumuman</Link>
+      <Link href="/berita">
+        <T text={"← Berita dan pengumuman"} />
+      </Link>
       <div className="articleHero">
         <small className="newsKicker">
-          {post.category} · {dateLabel(post.date)}
+          <T text={post.category} /> · {dateLabel(post.date)} ·{" "}
+          {Math.max(1, Math.ceil(post.body.trim().split(/\s+/).length / 210))}{" "}
+          min
         </small>
         <h1>{post.title}</h1>
       </div>
@@ -62,8 +75,22 @@ export default async function Detail(props: Props) {
           </p>
         )}
         <ShareArticle title={post.title} />
-        <Link href="/berita">← Semua tulisan</Link>
+        <Link href="/berita">
+          <T text={"← Semua tulisan"} />
+        </Link>
       </div>
+      {related.length > 0 && (
+        <aside className="docList">
+          <h2>
+            <T text={"Baca juga"} />
+          </h2>
+          {related.map((p) => (
+            <Link key={p.slug} href={"/berita/" + p.slug}>
+              {p.title} →
+            </Link>
+          ))}
+        </aside>
+      )}
     </article>
   );
 }

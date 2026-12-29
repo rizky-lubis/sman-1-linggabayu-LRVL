@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import NewsFeed from "./NewsFeed";
 import SchoolPage from "@/components/SchoolPage";
 import { publishedPosts } from "@/data/news";
@@ -37,13 +38,25 @@ export default async function News({
           defaultValue={q}
         />
         <select name="jenis" aria-label="Kategori" defaultValue={jenis}>
-          <option value="">Semua kategori</option>
-          <option>Pengumuman</option>
-          <option>Prestasi</option>
-          <option>Ekstrakurikuler</option>
-          <option>Berita</option>
+          <option value="">
+            <T text={"Semua kategori"} />
+          </option>
+          <option>
+            <T text={"Pengumuman"} />
+          </option>
+          <option>
+            <T text={"Prestasi"} />
+          </option>
+          <option>
+            <T text={"Ekstrakurikuler"} />
+          </option>
+          <option>
+            <T text={"Berita"} />
+          </option>
         </select>
-        <button>Cari</button>
+        <button>
+          <T text={"Cari"} />
+        </button>
         {(jenis || q) && <Link href="/berita">Atur ulang</Link>}
       </form>
       {posts.length ? (

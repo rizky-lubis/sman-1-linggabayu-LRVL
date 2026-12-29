@@ -11,9 +11,49 @@ class Api {
         $secret=(string)config('school.bridge');
         abort_unless(strlen($secret)>=32 && hash_equals($secret,(string)$r->header('X-Bridge')),403);
     }
+    public function services(Request $r):Response {
+        $this->bridge($r);
+        return DB::transaction(function()use($r){
+            DB::table('documents')->where('name','services')->lockForUpdate()->first();
+            $data=Store::get('services');
+            $version=hash('sha256',json_encode($data));
+            $actor=$this->actor($r);
+            if($r->isMethod('post')){
+                abort_unless($actor,403);
+                abort_if($version!==$r->input('version'),409);
+                $next=json_decode($r->input('state'),true,512,JSON_THROW_ON_ERROR);
+                if($actor['role']==='editor'){
+                    $data['log']=array_slice([$next['log'][0],...($data['log']??[])],0,300);
+                    $next=$data;
+                }
+                Store::save('services',$next);
+                return response()->noContent();
+            }
+            if(!$actor || $actor['role']==='editor')$data=array_intersect_key($data,['docs'=>true,'open'=>true]);
+            if(!$actor)unset($data['log']);
+            return response()->json(['version'=>$version,'state'=>(object)$data])->header('Cache-Control','private, no-store');
+        });
+    }
+    public function apply(Request $r):Response {
+        $this->bridge($r);
+        return DB::transaction(function()use($r){
+            DB::table('documents')->where('name','services')->lockForUpdate()->first();
+            $data=Store::get('services');
+            $students=$data['students']??[];
+            $name=trim((string)$r->input('name'));
+            $origin=trim((string)$r->input('origin'));
+            $contact=preg_replace('/[ -]/','',trim((string)$r->input('contact')));
+            if(empty($data['open'])||$r->input('consent')!=='yes'||$r->filled('website')||!$name||!$origin||mb_strlen($name)>100||mb_strlen($origin)>120||!preg_match('/^\+?\d{9,16}$/D',$contact)||count($students)>=1500)return response()->json(['status'=>'invalid']);
+            foreach($students as $row)if($row['contact']===$contact && mb_strtolower($row['name'])===mb_strtolower($name) && $row['origin']===$origin)return response()->json(['status'=>'received']);
+            array_unshift($students,['id'=>(string)Str::uuid(),'name'=>$name,'origin'=>$origin,'contact'=>$contact,'reviewed'=>false,'time'=>now()->toISOString()]);
+            $data['students']=$students;
+            Store::save('services',$data);
+            return response()->json(['status'=>'received']);
+        });
+    }
     public function school():Response {
         $data=Store::content();
-        $data['posts']=array_values(array_filter($data['posts'],fn($p)=>$p['published']));
+        $data['posts']=array_values(array_filter($data['posts'],fn($p)=>$p['published'] && ($p['publishAt']??'')<=gmdate('Y-m-d\TH:i:s.000\Z')));
         $data['hasAccounts']=count(Store::get('accounts'))>0;
         return response()->json($data)->header('Cache-Control','no-store');
     }

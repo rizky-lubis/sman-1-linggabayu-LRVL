@@ -1,4 +1,5 @@
 "use client";
+import { T } from "./Language";
 import { useEffect, useRef, useState } from "react";
 import Crest from "./Crest";
 import Link from "next/link";
@@ -15,6 +16,7 @@ const menus = [
       ["Sambutan", "/profil/sambutan"],
       ["Visi dan misi", "/profil/visi-misi"],
       ["Sejarah", "/profil/sejarah"],
+      ["Tur sekolah", "/tur"],
     ],
   },
   { name: "Berita", url: "/berita" },
@@ -25,6 +27,8 @@ const menus = [
       ["Pengumuman", "/berita?jenis=Pengumuman"],
       ["Prestasi siswa", "/prestasi"],
       ["Ekstrakurikuler", "/ekstrakurikuler"],
+      ["Pusat unduhan", "/dokumen"],
+      ["Prapendaftaran", "/pendaftaran"],
     ],
   },
   { name: "Galeri", url: "/galeri" },
@@ -32,10 +36,12 @@ const menus = [
   { name: "Hubungi kami", url: "/kontak" },
 ];
 export default function Navbar({
+  tools,
   logo,
   name,
   region,
 }: {
+  tools: React.ReactNode;
   logo: string;
   name: string;
   region: string;
@@ -87,6 +93,7 @@ export default function Navbar({
           <span>{name}</span>
           <small>{region}</small>
         </Link>
+        {tools}
         <Link
           href="/cari"
           className="openSearch"
@@ -115,7 +122,7 @@ export default function Navbar({
           aria-expanded={open}
           onClick={() => (open ? close() : setOpen(true))}
         >
-          {open ? "Tutup" : "Menu"}
+          <T text={open ? "Tutup" : "Menu"} />
           <svg
             aria-hidden="true"
             width="19"
@@ -150,7 +157,7 @@ export default function Navbar({
                     : undefined
                 }
               >
-                {name}
+                <T text={name} />
               </Link>
             ) : (
               <div
@@ -181,11 +188,14 @@ export default function Navbar({
                     setSub(sub === name ? "" : name);
                   }}
                 >
-                  {name}
+                  <T text={name} />
                   <span aria-hidden />
                 </button>
                 {sub === name && (
                   <div className="dropdown">
+                    <div className="megaIntro">
+                      <T text={name} />
+                    </div>
                     {items?.map(([title, href]) => (
                       <Link
                         href={href}
@@ -193,7 +203,7 @@ export default function Navbar({
                         key={href}
                         aria-current={path === href ? "page" : undefined}
                       >
-                        {title}
+                        <T text={title} />
                       </Link>
                     ))}
                   </div>

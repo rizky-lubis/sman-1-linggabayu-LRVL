@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import CampusPhoto from "@/components/CampusPhoto";
 import SchoolPage from "@/components/SchoolPage";
 import Link from "next/link";
@@ -31,11 +32,14 @@ export default async function Page() {
             Jenjang SMA · NPSN <strong>{s.npsn}</strong>
           </div>
           <a className="button gold" href={portal}>
-            Buka portal SPMB Sumut ↗
+            <T text={"Buka portal SPMB Sumut ↗"} />
           </a>
         </div>
         <CampusPhoto section="admissions" />
       </section>
+      <Link className="serviceLink" href="/pendaftaran">
+        <T text={"Prapendaftaran di sekolah →"} />
+      </Link>
       <div className="serviceColumns">
         <section>
           <h2>Persiapan pendaftaran</h2>

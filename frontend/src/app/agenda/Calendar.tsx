@@ -1,4 +1,7 @@
 "use client";
+import { T } from "@/components/Language";
+
+import { calendarUrl } from "./export";
 import { calendarEntries, covers, labels } from "./dates";
 import Link from "next/link";
 import { useState } from "react";
@@ -167,7 +170,7 @@ export default function Calendar({
               select(today);
             }}
           >
-            Hari ini
+            <T text={"Hari ini"} />
           </button>
         </div>
         <div className="dateKey">
@@ -252,6 +255,13 @@ export default function Calendar({
               )}
               {item.place && <strong>{item.place}</strong>}
               {item.note && <p>{item.note}</p>}
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={calendarUrl(item)}
+              >
+                + Google Calendar{item.time ? " · 1 jam" : ""} ↗
+              </a>
             </div>
           </article>
         ))}
@@ -269,7 +279,9 @@ export default function Calendar({
                 : "Jadwal bulan ini akan tampil setelah diumumkan oleh sekolah."}
             </p>
             {!selected && !!visible.length && next && (
-              <Link href="/berita?jenis=Pengumuman">Lihat pengumuman →</Link>
+              <Link href="/berita?jenis=Pengumuman">
+                <T text={"Lihat pengumuman →"} />
+              </Link>
             )}
           </div>
         )}

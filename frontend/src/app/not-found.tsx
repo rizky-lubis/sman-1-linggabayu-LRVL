@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 export default function NotFound() {
   return (
@@ -12,7 +13,9 @@ export default function NotFound() {
         <Link className="button" href="/cari">
           Cari informasi
         </Link>
-        <Link href="/">Kembali ke beranda →</Link>
+        <Link href="/">
+          <T text={"Kembali ke beranda →"} />
+        </Link>
       </div>
     </section>
   );

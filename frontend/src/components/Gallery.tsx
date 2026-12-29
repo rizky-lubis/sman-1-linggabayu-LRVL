@@ -1,4 +1,5 @@
 "use client";
+import { T } from "./Language";
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { photoUrl, type Photo } from "@/data/photos";
@@ -40,7 +41,7 @@ export default function Gallery({
               className={category === c ? "" : "secondary"}
               onClick={() => setCategory(c)}
             >
-              {c}
+              <T text={c} />
             </button>
           ))}
         </div>
@@ -74,7 +75,9 @@ export default function Gallery({
               <Image src={photoUrl(p.id, true)} unoptimized fill alt="" />
             )}
             <span className="caption">
-              <small>{p.category}</small>
+              <small>
+                <T text={p.category} />
+              </small>
               <strong>{p.title}</strong>
               <time dateTime={p.date}>{dateLabel(p.date)}</time>
             </span>

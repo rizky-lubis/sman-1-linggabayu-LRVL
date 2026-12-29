@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 import { events, today } from "@/data/office";
 import Calendar from "./Calendar";
@@ -8,9 +9,16 @@ export default async function Page() {
   return (
     <section className={"wrap " + styles.page}>
       <div className={styles.intro}>
-        <Link href="/">← Beranda</Link>
-        <h1>Agenda sekolah</h1>
+        <Link href="/">
+          <T text={"← Beranda"} />
+        </Link>
+        <h1>
+          <T text={"Agenda sekolah"} />
+        </h1>
       </div>
+      <a className="calendarDownload" href="/dokumen/agenda" download>
+        <T text="Kalender pendidikan (.ics)" /> ↓
+      </a>
       <Calendar items={await events()} today={today()} />
     </section>
   );

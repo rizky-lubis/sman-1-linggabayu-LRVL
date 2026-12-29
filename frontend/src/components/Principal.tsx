@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Image from "next/image";
 import Link from "next/link";
 import { media } from "@/data/media";
@@ -23,7 +24,9 @@ export default async function Principal({
         />
       )}
       <div>
-        <small>Kepala sekolah</small>
+        <small>
+          <T text={"Kepala sekolah"} />
+        </small>
         {name && <strong>{name}</strong>}
         {summary && <Link href="/profil/sambutan">Baca sambutan →</Link>}
       </div>

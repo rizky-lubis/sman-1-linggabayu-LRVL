@@ -1,4 +1,5 @@
 "use server";
+import { audit } from "@/data/services";
 import { authorized } from "../actions";
 import { isSection, saveProfile } from "@/data/profile";
 import { revalidatePath } from "next/cache";
@@ -10,6 +11,7 @@ export async function updateProfile(data: FormData) {
   let status;
   try {
     status = await saveProfile(section, data);
+    await audit("profil", status, data);
   } catch {
     status = "disk";
   }

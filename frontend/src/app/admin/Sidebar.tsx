@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 const items = [
   ["", "Dasbor", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+  ["/layanan", "Layanan & riwayat", "M3 4h18v16H3zM7 9h10M7 14h6"],
   ["/agenda", "Agenda sekolah", "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 15h3"],
   ["/profil", "Profil sekolah", "M2 9l10-6 10 6H2zm2 12h16M6 12v6m6-6v6m6-6v6"],
   [

@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Image from "next/image";
 import { photoUrl } from "@/data/photos";
 import { dateLabel } from "@/data/news";
@@ -41,11 +42,15 @@ function Details({ item }: { item: Listing }) {
       {"advisor" in item && (
         <dl className="activityFacts">
           <div>
-            <dt>Pembina</dt>
+            <dt>
+              <T text={"Pembina"} />
+            </dt>
             <dd>{item.advisor}</dd>
           </div>
           <div>
-            <dt>Jadwal kegiatan</dt>
+            <dt>
+              <T text={"Jadwal kegiatan"} />
+            </dt>
             <dd>{item.schedule}</dd>
           </div>
         </dl>

@@ -22,6 +22,7 @@ const messages: Record<string, string> = {
   akungagal: "Nama pengguna atau kata sandi tidak sesuai.",
   masuk:
     "Sesi belum tersimpan. Izinkan cookie situs ini dan masuk kembali melalui localhost atau HTTPS.",
+  scheduled: "Jadwal terbit tersimpan (WIB).",
   terbit: "Tulisan sudah terbit.",
   deleted: "Tulisan sudah dihapus. Foto tetap tersedia di galeri.",
   draf: "Draf tersimpan dan tidak tampil di situs.",
@@ -43,10 +44,13 @@ export default async function Admin({
   const account = hasAccounts && akses === "akun";
   const photos = data?.photos ?? [];
   const posts = logged ? await allPosts() : [];
-  const published = posts.filter((p) => p.published).length;
+  const now = new Date().toISOString();
+  const scheduled = (p: (typeof posts)[number]) =>
+    !!p.publishAt && p.publishAt > now;
+  const published = posts.filter((p) => p.published && !scheduled(p)).length;
   const metrics = [
     ["Tulisan terbit", published, "#posts"],
-    ["Draf", posts.length - published, "#posts"],
+    ["Draf & terjadwal", posts.length - published, "#posts"],
     ["Agenda", logged ? (await events()).length : 0, "/admin/agenda"],
     ["Foto galeri", photos.length, "/admin/media"],
     ["Guru & tendik", data?.staff?.length ?? 0, "/admin/guru"],
@@ -90,6 +94,11 @@ export default async function Admin({
             </form>
           </div>
           <Traffic />
+          {user?.role !== "editor" && (
+            <Link className="serviceLink" href="/admin/layanan">
+              Pendaftaran, dokumen, media & riwayat →
+            </Link>
+          )}
           <div className="metrics">
             {metrics
               .slice(0, user?.role === "editor" ? 3 : metrics.length)
@@ -157,6 +166,20 @@ export default async function Admin({
               Hindari data pribadi murid. Menyimpan sebagai draf akan menarik
               tulisan dari situs.
             </p>
+            <label>
+              Waktu terbit (WIB) · kosongkan untuk langsung terbit
+              <input
+                type="datetime-local"
+                name="publishAt"
+                defaultValue={
+                  post?.publishAt
+                    ? new Date(Date.parse(post.publishAt) + 25200000)
+                        .toISOString()
+                        .slice(0, 16)
+                    : ""
+                }
+              />
+            </label>
             <div className="actions">
               <ArticlePreview />
               <button name="action" value="draft" className="secondary">
@@ -188,12 +211,20 @@ export default async function Admin({
             {posts.map((p) => (
               <div key={p.slug}>
                 <span data-published={p.published}>
-                  {p.published ? "Terbit" : "Draf"}
+                  {scheduled(p)
+                    ? "Terjadwal · " +
+                      new Date(p.publishAt!).toLocaleString("id-ID", {
+                        timeZone: "Asia/Jakarta",
+                      }) +
+                      " WIB"
+                    : p.published
+                      ? "Terbit"
+                      : "Draf"}
                 </span>
                 <Link href={"/admin?edit=" + p.slug + "#editor"}>
                   {p.title}
                 </Link>
-                {p.published && (
+                {p.published && !scheduled(p) && (
                   <Link
                     href={"/berita/" + p.slug}
                     target="_blank"

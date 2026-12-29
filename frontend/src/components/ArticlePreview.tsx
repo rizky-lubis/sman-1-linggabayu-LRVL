@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/Language";
+
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { photoUrl } from "@/data/photos";
@@ -43,7 +45,7 @@ export default function ArticlePreview() {
             className="secondary"
             onClick={() => dialog.current?.close()}
           >
-            Tutup
+            <T text={"Tutup"} />
           </button>
         </div>
         <article className="paper">

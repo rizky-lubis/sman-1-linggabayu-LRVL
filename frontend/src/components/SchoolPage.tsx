@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 import styles from "@/app/profil/profile.module.css";
 import "./school-page.css";
@@ -19,19 +20,25 @@ export default function SchoolPage({
         <div className="schoolTrail">
           <Link href={back}>
             ←{" "}
-            {back === "/"
-              ? "Beranda"
-              : back === "/berita"
-                ? "Berita dan pengumuman"
-                : "Profil sekolah"}
+            <T
+              text={
+                back === "/"
+                  ? "Beranda"
+                  : back === "/berita"
+                    ? "Berita dan pengumuman"
+                    : "Profil sekolah"
+              }
+            />
           </Link>
           {news && (
             <Link href={"/berita?jenis=" + news}>
-              Berita {news.toLocaleLowerCase("id")} →
+              <T text={"Berita"} /> {news.toLocaleLowerCase("id")} →
             </Link>
           )}
         </div>
-        <h1>{title}</h1>
+        <h1>
+          <T text={title} />
+        </h1>
       </div>
       {children}
     </section>

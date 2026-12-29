@@ -9,3 +9,6 @@ Route::get('dashboard',[Api::class,'dashboard']);
 Route::get('archives/{name}',[Api::class,'download']);
 Route::post('visit',[Api::class,'visit']);
 Route::post('manage/{resource}',[Api::class,'manage']);
+
+Route::match(['get','post'],'services',[Api::class,'services']);
+Route::post('apply',[Api::class,'apply']);

@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import CampusPhoto from "@/components/CampusPhoto";
 import SchoolPage from "@/components/SchoolPage";
 import { profile } from "@/data/profile";
@@ -10,7 +11,9 @@ export default async function Page() {
     <SchoolPage title="Hubungi kami">
       <section className={styles.vision + " infoBanner"}>
         <div className={styles.statement}>
-          <h2>Lokasi sekolah</h2>
+          <h2>
+            <T text={"Lokasi sekolah"} />
+          </h2>
           <p>{s.name}</p>
           <address className={styles.schoolName}>{s.address}</address>
           <a

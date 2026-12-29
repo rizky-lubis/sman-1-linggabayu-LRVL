@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import SchoolCollection from "@/components/SchoolCollection";
 
@@ -32,7 +33,9 @@ export default async function Activities({
             defaultValue={q}
             maxLength={100}
           />
-          <button>Cari</button>
+          <button>
+            <T text={"Cari"} />
+          </button>
           {q && <Link href="/ekstrakurikuler">Atur ulang</Link>}
         </form>
       )}

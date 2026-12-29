@@ -1,4 +1,5 @@
 "use server";
+import { audit } from "@/data/services";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { authorized } from "../actions";
@@ -9,6 +10,7 @@ export async function updateStaff(data: FormData) {
   let status;
   try {
     status = await changeStaff(data);
+    await audit("guru", status, data);
   } catch {
     status = "disk";
   }

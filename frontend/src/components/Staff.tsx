@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Image from "next/image";
 import Link from "next/link";
 import { staffList, type Member } from "@/data/media";
@@ -49,11 +50,15 @@ export function Search({
         maxLength={100}
       />
       <select name="jenis" aria-label="Jenis pegawai" defaultValue={group}>
-        <option value="">Semua</option>
+        <option value="">
+          <T text={"Semua"} />
+        </option>
         <option>Guru</option>
         <option>Tenaga Kependidikan</option>
       </select>
-      <button>Cari</button>
+      <button>
+        <T text={"Cari"} />
+      </button>
       {(q || group) && <Link href={path}>Atur ulang</Link>}
     </form>
   );

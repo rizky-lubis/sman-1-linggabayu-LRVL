@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/Language";
+
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 export function Theme() {
@@ -9,7 +11,7 @@ export function Theme() {
   }, []);
   return (
     <label className="themeChoice">
-      Tema
+      <T text={"Tema"} />
       <select
         ref={select}
         onChange={(e) => {
@@ -21,9 +23,15 @@ export function Theme() {
           } catch {}
         }}
       >
-        <option value="auto">Ikuti perangkat</option>
-        <option value="light">Terang</option>
-        <option value="dark">Gelap</option>
+        <option value="auto">
+          <T text={"Ikuti perangkat"} />
+        </option>
+        <option value="light">
+          <T text={"Terang"} />
+        </option>
+        <option value="dark">
+          <T text={"Gelap"} />
+        </option>
       </select>
     </label>
   );
@@ -36,19 +44,34 @@ export function Motion() {
     last.current = path;
     const main = document.getElementById("isi");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    if (!main || reduce.matches || !main.animate) return;
+    if (
+      !main ||
+      document.documentElement.classList.contains("access2") ||
+      reduce.matches ||
+      !main.animate
+    )
+      return;
     const enter = changed
-      ? main.animate([{ opacity: 0.68 }, { opacity: 1 }], {
-          duration: 220,
-          easing: "ease-out",
-        })
+      ? main.animate(
+          [
+            { opacity: 0.6, transform: "translateY(8px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          {
+            duration: 220,
+            easing: "ease-out",
+          },
+        )
       : undefined;
     if (!window.IntersectionObserver) return;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        if (!reduce.matches)
+        if (
+          !document.documentElement.classList.contains("access2") &&
+          !reduce.matches
+        )
           entry.target.animate(
             [
               { opacity: 0.4, transform: "translateY(12px)" },

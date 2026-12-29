@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import SchoolCollection from "@/components/SchoolCollection";
 import Link from "next/link";
@@ -57,7 +58,9 @@ export default async function Prestasi({
               <option key={v}>{v}</option>
             ))}
           </select>
-          <button>Cari</button>
+          <button>
+            <T text={"Cari"} />
+          </button>
           {(q || tahun || tingkat) && <Link href="/prestasi">Atur ulang</Link>}
         </form>
       )}

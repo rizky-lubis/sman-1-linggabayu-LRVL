@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import Link from "next/link";
 import { media } from "@/data/media";
@@ -12,7 +13,9 @@ export default async function GalleryPage() {
           <Gallery photos={photos} />
         ) : (
           <div className="emptyGallery">
-            <p>Belum ada foto kegiatan yang diterbitkan.</p>
+            <p>
+              <T text={"Belum ada foto kegiatan yang diterbitkan."} />
+            </p>
             <Link href="/berita">Baca kabar sekolah →</Link>
           </div>
         )}

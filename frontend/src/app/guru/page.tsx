@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import styles from "../profil/profile.module.css";
 import { profile } from "@/data/profile";
@@ -59,7 +60,9 @@ export default async function Directory({
                           <p>{m.position}</p>
                           {m.subject && (
                             <div>
-                              <small>Mata pelajaran</small>
+                              <small>
+                                <T text={"Mata pelajaran"} />
+                              </small>
                               <br />
                               {m.subject}
                             </div>

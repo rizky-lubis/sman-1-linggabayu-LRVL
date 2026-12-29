@@ -1,4 +1,5 @@
 "use server";
+import { audit } from "@/data/services";
 import { authorized } from "../actions";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -9,6 +10,7 @@ export async function updateClub(data: FormData) {
   let status;
   try {
     status = await changeClub(data);
+    await audit("ekstrakurikuler", status, data);
   } catch {
     status = "disk";
   }

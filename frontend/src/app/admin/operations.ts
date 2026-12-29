@@ -1,4 +1,5 @@
 "use server";
+import { audit } from "@/data/services";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { allowed, changeAccount, type Role } from "@/data/access";
@@ -14,6 +15,7 @@ async function run(
   let status;
   try {
     status = await change(data);
+    await audit(path, status, data);
   } catch {
     status = "disk";
   }

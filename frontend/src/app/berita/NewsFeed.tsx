@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 import Image from "next/image";
 import { media } from "@/data/media";
@@ -21,7 +22,9 @@ export default async function NewsFeed({ posts }: { posts: Post[] }) {
           <small className="newsKicker">{lead.category}</small>
           <h2 className="leadTitle">{lead.title}</h2>
           <time dateTime={lead.date}>{dateLabel(lead.date)}</time>
-          <span className="readMore">Baca selengkapnya →</span>
+          <span className="readMore">
+            <T text={"Baca selengkapnya →"} />
+          </span>
         </div>
         {lead.photoId && photos.has(lead.photoId) && (
           <div className="leadImage">

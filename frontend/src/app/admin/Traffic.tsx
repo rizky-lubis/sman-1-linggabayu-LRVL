@@ -1,8 +1,8 @@
+import Chart from "./Chart";
 import { series } from "@/data/traffic";
 export default async function Traffic() {
   const days = await series(),
-    last = days[6],
-    max = Math.max(1, ...days.map((d) => d.views));
+    last = days[6];
   return (
     <section className="traffic">
       <div>
@@ -13,19 +13,7 @@ export default async function Traffic() {
         <strong>{days.reduce((sum, d) => sum + d.views, 0)}</strong> tampilan
         dalam 7 hari
       </div>
-      <div className="trend">
-        {days.map(({ day, views, unique }) => (
-          <div key={day} title={day + " · " + unique + " pengunjung"}>
-            <b>{views}</b>
-            <div>
-              <i style={{ height: (views / max) * 100 + "%" }} />
-            </div>
-            <span>
-              {day.slice(8)}/{day.slice(5, 7)}
-            </span>
-          </div>
-        ))}
-      </div>
+      <Chart days={days} />
       <details>
         <summary>Cara menghitung dan rincian harian</summary>
         <p>

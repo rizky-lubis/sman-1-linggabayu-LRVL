@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 import { media } from "@/data/media";
 import { profile } from "@/data/profile";
@@ -122,7 +123,9 @@ export default async function SearchPage({
           maxLength={100}
           required
         />
-        <button>Cari</button>
+        <button>
+          <T text={"Cari"} />
+        </button>
       </form>
       {q && (
         <p role="status">
@@ -134,7 +137,9 @@ export default async function SearchPage({
       )}
       {!results.length && (
         <>
-          <h2>Jelajahi sekolah</h2>
+          <h2>
+            <T text={"Jelajahi sekolah"} />
+          </h2>
           <div className="actions">
             {["SPMB", "Guru", "Prestasi", "Pramuka", "Fasilitas"].map((t) => (
               <Link key={t} className="button secondary" href={"/cari?q=" + t}>

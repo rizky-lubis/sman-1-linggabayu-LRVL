@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import { events, today } from "@/data/office";
 import CampusSlides from "@/components/CampusSlides";
 import { LatestAwards } from "@/components/Awards";
@@ -26,10 +27,16 @@ function Stories({
   const featured = cover(posts[0]);
   return (
     <section className="stories wrap">
-      <small>{students ? "Pojok siswa" : "Kabar sekolah"}</small>
+      <small>
+        <T text={students ? "Pojok siswa" : "Kabar sekolah"} />
+      </small>
       <div className="heading">
-        <h2>{students ? "Cerita siswa" : "Berita dan pengumuman"}</h2>
-        <Link href="/berita">Lihat semua →</Link>
+        <h2>
+          <T text={students ? "Cerita siswa" : "Berita dan pengumuman"} />
+        </h2>
+        <Link href="/berita">
+          <T text={"Lihat semua →"} />
+        </Link>
       </div>
       <div className={featured && posts.length > 1 ? "headlines" : "cards"}>
         {posts.slice(0, 3).map((p, i) => (
@@ -51,7 +58,9 @@ function Stories({
               </div>
               <h3>{p.title}</h3>
               <p>{p.body.slice(0, 240)}</p>
-              <strong>Baca selengkapnya →</strong>
+              <strong>
+                <T text={"Baca selengkapnya →"} />
+              </strong>
             </div>
           </Link>
         ))}
@@ -72,7 +81,9 @@ export default async function Home() {
     <>
       <section className="campusHero">
         <div className="campusIntro">
-          <div className="campusKicker">Selamat datang di</div>
+          <div className="campusKicker">
+            <T text={"Selamat datang di"} />
+          </div>
           <h1>
             {nameParts ? (
               <>
@@ -85,9 +96,11 @@ export default async function Home() {
           <p>{s.motto}</p>
           <div className="campusActions">
             <Link href="/profil">
-              Profil sekolah <span aria-hidden>→</span>
+              <T text={"Profil sekolah"} /> <span aria-hidden>→</span>
             </Link>
-            <Link href="/berita">Lihat berita</Link>
+            <Link href="/berita">
+              <T text={"Lihat berita"} />
+            </Link>
           </div>
         </div>
         <CampusSlides
@@ -140,7 +153,7 @@ export default async function Home() {
             >
               <path d={d} />
             </svg>
-            {label}
+            <T text={label} />
           </Link>
         ))}
       </div>
@@ -155,20 +168,28 @@ export default async function Home() {
             }
           />
           <figcaption>
-            <strong>{s.npsn}</strong>NPSN sekolah
+            <strong>{s.npsn}</strong>
+            <T text={"NPSN sekolah"} />
           </figcaption>
         </figure>
         <div>
-          <small>Tentang sekolah</small>
+          <small>
+            <T text={"Tentang sekolah"} />
+          </small>
           <h2>
-            Mengenal <em>{s.name}</em>
+            <T text={"Mengenal"} /> <em>{s.name}</em>
           </h2>
           <p className="proseProfile">{s.description}</p>
           <p className="proseProfile">{s.visi}</p>
+          <Link href="/tur">
+            <T text={"Tur sekolah →"} />
+          </Link>{" "}
           <Link className="welcomeLink" href="/profil/sambutan">
-            Sambutan kepala sekolah →
+            <T text={"Sambutan kepala sekolah →"} />
           </Link>
-          <Link href="/profil/visi-misi">Visi dan misi sekolah →</Link>
+          <Link href="/profil/visi-misi">
+            <T text={"Visi dan misi sekolah →"} />
+          </Link>
         </div>
       </section>
       <Stories
@@ -176,26 +197,38 @@ export default async function Home() {
         posts={posts.filter((p) => !student(p))}
       />
       <section className="wrap homeAgenda">
-        <small>Agenda sekolah</small>
+        <small>
+          <T text={"Agenda sekolah"} />
+        </small>
         <strong>
-          {upcoming
-            ? new Date(upcoming.date).toLocaleDateString("id-ID", {
-                dateStyle: "medium",
-              }) +
-              " · " +
-              upcoming.title
-            : "Kalender kegiatan sekolah"}
+          {upcoming ? (
+            new Date(upcoming.date).toLocaleDateString("id-ID", {
+              dateStyle: "medium",
+            }) +
+            " · " +
+            upcoming.title
+          ) : (
+            <T text="Kalender kegiatan sekolah" />
+          )}
         </strong>
-        <Link href="/agenda">Lihat kalender →</Link>
+        <Link href="/agenda">
+          <T text={"Lihat kalender →"} />
+        </Link>
       </section>
       <LatestAwards />
       <Stories livePhotos={livePhotos} posts={posts.filter(student)} students />
       {photos.length > 0 && (
         <section className="stories wrap">
-          <small>Momen bersama</small>
+          <small>
+            <T text={"Momen bersama"} />
+          </small>
           <div className="heading">
-            <h2>Galeri kegiatan</h2>
-            <Link href="/galeri">Lihat semua foto →</Link>
+            <h2>
+              <T text={"Galeri kegiatan"} />
+            </h2>
+            <Link href="/galeri">
+              <T text={"Lihat semua foto →"} />
+            </Link>
           </div>
           <Gallery photos={photos.slice(0, 5)} compact />
         </section>
@@ -203,18 +236,25 @@ export default async function Home() {
 
       <section className="enrol">
         <div className="wrap">
-          <small>Informasi SPMB</small>
-          <h2>Penerimaan murid baru</h2>
+          <small>
+            <T text={"Informasi SPMB"} />
+          </small>
+          <h2>
+            <T text={"Penerimaan murid baru"} />
+          </h2>
           <p>
-            Temukan panduan, persyaratan, dan tautan pendaftaran SMA Negeri di
-            Sumatera Utara.
+            <T
+              text={
+                "Temukan panduan, persyaratan, dan tautan pendaftaran SMA Negeri di Sumatera Utara."
+              }
+            />
           </p>
           <div className="actions">
             <Link className="button gold" href="/ppdb">
-              Panduan SPMB →
+              <T text={"Panduan SPMB →"} />
             </Link>
             <Link className="button outline" href="/kontak">
-              Hubungi kami
+              <T text={"Hubungi kami"} />
             </Link>
           </div>
         </div>

@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/Language";
+
 import { useState } from "react";
 export default function ShareArticle({ title }: { title: string }) {
   const [message, setMessage] = useState(""),
@@ -35,7 +37,7 @@ export default function ShareArticle({ title }: { title: string }) {
           </button>
         ))}
         <button className="secondary" onClick={copy}>
-          Salin tautan
+          <T text={"Salin tautan"} />
         </button>
       </div>
       <span role="status">{message}</span>

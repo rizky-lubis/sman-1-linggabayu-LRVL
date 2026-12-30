@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Notice from "@/app/admin/Notice";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -56,8 +57,12 @@ export default async function Editor({
   const id = isSection(part) ? undefined : images[part];
   return (
     <section className="paper manage profileEdit">
-      <Link href="/admin">← Pengelola sekolah</Link>
-      <h1>Profil sekolah</h1>
+      <Link href="/admin">
+        <T text={"← Pengelola sekolah"} />
+      </Link>
+      <h1>
+        <T text={"Profil sekolah"} />
+      </h1>
       <div className="actions filters">
         {Object.entries(tabs).map(([k, label]) => (
           <Link
@@ -66,19 +71,21 @@ export default async function Editor({
             className={part === k ? "button" : "button secondary"}
             href={"/admin/profil?bagian=" + k}
           >
-            {label}
+            <T text={label} />
           </Link>
         ))}
       </div>
       <div className="heading">
-        <h2>{tabs[part]}</h2>
+        <h2>
+          <T text={tabs[part]} />
+        </h2>
         <Link href={targets[part]} target="_blank">
-          Lihat halaman ↗
+          <T text={"Lihat halaman ↗"} />
         </Link>
       </div>
       {status && Object.hasOwn(notices, status) && (
         <Notice key={status} status={status}>
-          {notices[status]}
+          <T text={notices[status]} />
         </Notice>
       )}
       {isSection(part) ? (
@@ -86,13 +93,16 @@ export default async function Editor({
           {(part === "sambutan" || part === "visi-misi") &&
             p.versions[part] === "demo" && (
               <p>
-                Mohon cocokkan naskah ini dengan dokumen resmi sekolah sebelum
-                situs dipublikasikan.
+                <T
+                  text={
+                    "Mohon cocokkan naskah ini dengan dokumen resmi sekolah sebelum situs dipublikasikan."
+                  }
+                />
               </p>
             )}
           {part === "sambutan" && (
             <Link href="/admin/profil?bagian=portrait">
-              Kelola foto kepala sekolah →
+              <T text={"Kelola foto kepala sekolah →"} />
             </Link>
           )}
           <form key={part + (p.versions[part] || "")} action={updateProfile}>
@@ -104,7 +114,7 @@ export default async function Editor({
             />
             {fields[part].map(([key, title, limit, rows]) => (
               <label key={key}>
-                {title}
+                <T text={title} />
                 {rows ? (
                   <textarea
                     required
@@ -126,8 +136,11 @@ export default async function Editor({
               </label>
             ))}
             <p>
-              Simpan bagian ini sebelum berpindah menu. Perubahan langsung
-              tampil di situs.
+              <T
+                text={
+                  "Simpan bagian ini sebelum berpindah menu. Perubahan langsung tampil di situs."
+                }
+              />
             </p>
             <Submit text="Simpan dan terbitkan" />
           </form>
@@ -135,10 +148,14 @@ export default async function Editor({
       ) : (
         <div key={part + (id || "")}>
           <p>
-            {part === "portrait"
-              ? "Gunakan foto resmi kepala sekolah. Foto tampil di profil dan halaman sambutan."
-              : "Foto ini tampil di bagian Mengenal sekolah pada beranda."}{" "}
-            Gunakan JPG, PNG atau WebP hingga 8 MB.
+            <T
+              text={
+                part === "portrait"
+                  ? "Gunakan foto resmi kepala sekolah. Foto tampil di profil dan halaman sambutan."
+                  : "Foto ini tampil di bagian Mengenal sekolah pada beranda."
+              }
+            />{" "}
+            <T text={"Gunakan JPG, PNG atau WebP hingga 8 MB."} />
           </p>
           <form action={updateMedia}>
             <input type="hidden" name="kind" value={part} />
@@ -158,14 +175,16 @@ export default async function Editor({
           </form>
           {id && (
             <details>
-              <summary>Hapus foto unggahan</summary>
+              <summary>
+                <T text={"Hapus foto unggahan"} />
+              </summary>
               <form action={updateMedia}>
                 <input type="hidden" name="kind" value={part} />
                 <input type="hidden" name="id" value={id} />
                 <input type="hidden" name="action" value="remove" />
                 <label className="check">
                   <input name="confirm" type="checkbox" value="yes" required />
-                  Hapus foto ini secara permanen
+                  <T text={"Hapus foto ini secara permanen"} />
                 </label>
                 <Submit text="Hapus foto" />
               </form>

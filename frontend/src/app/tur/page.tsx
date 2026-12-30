@@ -1,10 +1,10 @@
 import { services } from "@/data/services";
 import Panorama from "./Panorama";
-import { facilities, media } from "@/data/media";
+import { facilities, media } from "@/data/public-content";
 import SchoolPage from "@/components/SchoolPage";
 import Tour from "./Tour";
 import { photoUrl, defaults } from "@/data/photos";
-import { profile } from "@/data/profile";
+import { profile } from "@/data/public-content";
 export default async function Page() {
   const [m, f, s] = await Promise.all([media(), facilities(), profile()]);
   const panorama = (await services()).panorama;

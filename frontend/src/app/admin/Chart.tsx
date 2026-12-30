@@ -1,7 +1,10 @@
 "use client";
+import { T, useEnglish } from "@/components/Language";
+
 import { useState } from "react";
 type Day = { views: number; unique: number; day: string };
 export default function Chart({ days }: { days: Day[] }) {
+  const en = useEnglish();
   const [metric, set] = useState<"views" | "unique">("views"),
     [span, range] = useState(7),
     [index, select] = useState(days.length - 1);
@@ -12,15 +15,17 @@ export default function Chart({ days }: { days: Day[] }) {
   const max = Math.max(1, ...visible.map((d) => d[metric]));
   const peak = visible.reduce((a, b) => (a[metric] >= b[metric] ? a : b));
   const csv = [
-    "Tanggal,Tampilan,Pengunjung unik",
+    en ? "Date,Views,Unique visitors" : "Tanggal,Tampilan,Pengunjung unik",
     ...visible.map((d) => [d.day, d.views, d.unique].join(",")),
   ].join("\r\n");
   return (
     <section className="statsBoard">
       <div className="statsTop">
-        <h2>Kunjungan situs</h2>
+        <h2>
+          <T text={"Kunjungan situs"} />
+        </h2>
         <select
-          aria-label="Periode"
+          aria-label={en ? "Period" : "Periode"}
           value={span}
           onChange={(e) => {
             range(Number(e.target.value));
@@ -29,7 +34,7 @@ export default function Chart({ days }: { days: Day[] }) {
         >
           {[7, 14, 30].map((v) => (
             <option key={v} value={v}>
-              {v} hari
+              {v} <T text={"hari"} />
             </option>
           ))}
         </select>
@@ -37,43 +42,56 @@ export default function Chart({ days }: { days: Day[] }) {
           download={"kunjungan-" + span + ".csv"}
           href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
         >
-          Unduh CSV ↓
+          <T text={"Unduh CSV ↓"} />
         </a>
       </div>
       <div className="statsMetrics">
         <div>
-          <strong>{sum}</strong>Tampilan
+          <strong>{sum}</strong>
+          <T text={"Tampilan"} />
         </div>
         <div>
           <strong>
-            {(sum / span).toLocaleString("id-ID", { maximumFractionDigits: 1 })}
+            {(sum / span).toLocaleString(en ? "en-GB" : "id-ID", {
+              maximumFractionDigits: 1,
+            })}
           </strong>
-          Rata-rata per hari
+          <T text={"Rata-rata per hari"} />
         </div>
         <div>
-          <strong>{days.at(-1)?.unique}</strong>Pengunjung hari ini
+          <strong>{days.at(-1)?.unique}</strong>
+          <T text={"Pengunjung hari ini"} />
         </div>
       </div>
       {span <= 14 && (
         <p>
           {previous
-            ? (((sum - previous) * 100) / previous).toLocaleString("id-ID", {
-                maximumFractionDigits: 1,
-                signDisplay: "always",
-              }) +
-              "% dibanding " +
+            ? (((sum - previous) * 100) / previous).toLocaleString(
+                en ? "en-GB" : "id-ID",
+                {
+                  maximumFractionDigits: 1,
+                  signDisplay: "always",
+                },
+              ) +
+              (en ? "% compared with the previous " : "% dibanding ") +
               span +
-              " hari sebelumnya."
-            : "Belum ada pembanding untuk periode sebelumnya."}
+              (en ? " days." : " hari sebelumnya.")
+            : en
+              ? "No data for the previous period."
+              : "Belum ada pembanding untuk periode sebelumnya."}
         </p>
       )}
       <select
-        aria-label="Statistik kunjungan"
+        aria-label={en ? "Visit statistics" : "Statistik kunjungan"}
         value={metric}
         onChange={(e) => set(e.target.value as typeof metric)}
       >
-        <option value="views">Tampilan halaman</option>
-        <option value="unique">Pengunjung unik</option>
+        <option value="views">
+          <T text={"Tampilan halaman"} />
+        </option>
+        <option value="unique">
+          <T text={"Pengunjung unik"} />
+        </option>
       </select>
       <div className="trendScroll">
         <div
@@ -103,25 +121,30 @@ export default function Chart({ days }: { days: Day[] }) {
         </div>
       </div>
       <div aria-live="polite">
-        {days[index].day} · {days[index].views} tampilan · {days[index].unique}{" "}
-        pengunjung
+        {days[index].day} · {days[index].views} <T text={"tampilan ·"} />{" "}
+        {days[index].unique} <T text={"pengunjung"} />
       </div>
       {peak[metric] > 0 && (
         <p>
-          Puncak periode ini · {peak.day} ({peak[metric]}{" "}
-          {metric === "views" ? "tampilan" : "pengunjung"})
+          <T text={"Puncak periode ini ·"} /> {peak.day} ({peak[metric]}{" "}
+          <T text={metric === "views" ? "tampilan" : "pengunjung"} />)
         </p>
       )}
       <details>
-        <summary>Cara menghitung dan rincian harian</summary>
+        <summary>
+          <T text={"Cara menghitung dan rincian harian"} />
+        </summary>
         <p>
-          Satu pengunjung dihitung per browser per hari (WIB). Hari tanpa
-          catatan dihitung nol. Statistik dapat dipengaruhi pengaturan privasi
-          pengunjung.
+          <T
+            text={
+              "Satu pengunjung dihitung per browser per hari (WIB). Hari tanpa catatan dihitung nol. Statistik dapat dipengaruhi pengaturan privasi pengunjung."
+            }
+          />
         </p>
         {visible.map((d) => (
           <div key={d.day}>
-            {d.day} · {d.views} tampilan · {d.unique} pengunjung
+            {d.day} · {d.views} <T text={"tampilan ·"} /> {d.unique}{" "}
+            <T text={"pengunjung"} />
           </div>
         ))}
       </details>

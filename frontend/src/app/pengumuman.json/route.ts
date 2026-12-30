@@ -1,4 +1,4 @@
-import { publishedPosts } from "@/data/news";
+import { publishedPosts } from "@/data/public-content";
 export const dynamic = "force-dynamic";
 export async function GET() {
   const items = (await publishedPosts())
@@ -6,6 +6,6 @@ export async function GET() {
     .slice(0, 3)
     .map(({ title, slug, version }) => ({ title, slug, version }));
   return Response.json(items, {
-    headers: { "Cache-Control": "public, max-age=0, s-maxage=30" },
+    headers: { "Cache-Control": "private, no-store" },
   });
 }

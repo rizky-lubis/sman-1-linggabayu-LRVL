@@ -1,9 +1,9 @@
 import { T } from "@/components/Language";
 import Image from "next/image";
-import { media } from "@/data/media";
+import { media } from "@/data/public-content";
 import { photoUrl } from "@/data/photos";
 import Link from "next/link";
-import { dateLabel, type Post } from "@/data/news";
+import { dateLabel, type Post } from "@/data/public-content";
 export async function List({ posts }: { posts: Post[] }) {
   const photos = new Set((await media()).photos.map((p) => p.id));
   return posts.length ? (

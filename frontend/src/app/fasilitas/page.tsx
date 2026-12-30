@@ -1,6 +1,6 @@
 import { T } from "@/components/Language";
 import Link from "next/link";
-import { facilities } from "@/data/media";
+import { facilities } from "@/data/public-content";
 import SchoolPage from "@/components/SchoolPage";
 import SchoolCollection from "@/components/SchoolCollection";
 export const metadata = { title: "Fasilitas sekolah" };

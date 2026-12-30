@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/Language";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -52,13 +54,18 @@ export default function Sidebar({ role }: { role: string }) {
           toggle(false);
       }}
     >
-      <strong>Ruang pengelola</strong>
+      <strong>
+        <T text={"Ruang pengelola"} />
+      </strong>
       <button
         aria-controls="adminLinks"
         aria-expanded={open}
         onClick={() => toggle(!open)}
       >
-        Menu pengelola <span>{open ? "−" : "+"}</span>
+        <T text={"Menu pengelola"} />{" "}
+        <span>
+          <T text={open ? "−" : "+"} />
+        </span>
       </button>
       <div id="adminLinks" data-open={open}>
         {items
@@ -89,7 +96,7 @@ export default function Sidebar({ role }: { role: string }) {
               >
                 <path d={d} />
               </svg>
-              {label}
+              <T text={label} />
             </Link>
           ))}
       </div>

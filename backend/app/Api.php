@@ -11,6 +11,20 @@ class Api {
         $secret=(string)config('school.bridge');
         abort_unless(strlen($secret)>=32 && hash_equals($secret,(string)$r->header('X-Bridge')),403);
     }
+    public function webpush(Request $r):Response {
+        $this->bridge($r);
+        return DB::transaction(function()use($r){
+            DB::table('documents')->where('name','webpush')->lockForUpdate()->first();
+            $state=Store::get('webpush');
+            $version=hash('sha256',json_encode($state));
+            if($r->isMethod('post')){
+                abort_if($r->input('version')!==$version,409);
+                Store::save('webpush',json_decode($r->input('state'),true,512,JSON_THROW_ON_ERROR));
+                return response()->noContent();
+            }
+            return response()->json(['state'=>(object)$state,'version'=>$version])->header('Cache-Control','private, no-store');
+        });
+    }
     public function services(Request $r):Response {
         $this->bridge($r);
         return DB::transaction(function()use($r){
@@ -29,7 +43,7 @@ class Api {
                 Store::save('services',$next);
                 return response()->noContent();
             }
-            if(!$actor || $actor['role']==='editor')$data=array_intersect_key($data,['docs'=>true,'open'=>true,'panorama'=>true]);
+            if(!$actor || $actor['role']==='editor')$data=array_intersect_key($data,['docs'=>true,'open'=>true,'panorama'=>true,'translations'=>true]);
             if(!$actor)unset($data['log']);
             return response()->json(['version'=>$version,'state'=>(object)$data])->header('Cache-Control','private, no-store');
         });
@@ -68,6 +82,7 @@ class Api {
     public function school():Response {
         $data=Store::content();
         $data['posts']=array_values(array_filter($data['posts'],fn($p)=>$p['published'] && ($p['publishAt']??'')<=gmdate('Y-m-d\TH:i:s.000\Z')));
+        $data['services']=(object)array_intersect_key(Store::get('services'),['docs'=>true,'open'=>true,'panorama'=>true,'translations'=>true]);
         $data['hasAccounts']=count(Store::get('accounts'))>0;
         return response()->json($data)->header('Cache-Control','no-store');
     }

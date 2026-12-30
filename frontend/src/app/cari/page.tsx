@@ -1,9 +1,9 @@
 import { cookies } from "next/headers";
 import { T } from "@/components/Language";
 import Link from "next/link";
-import { media } from "@/data/media";
-import { profile } from "@/data/profile";
-import { publishedPosts } from "@/data/news";
+import { media } from "@/data/public-content";
+import { profile } from "@/data/public-content";
+import { publishedPosts } from "@/data/public-content";
 export const metadata = { title: "Cari informasi", robots: { index: false } };
 type Result = { title: string; href: string; group: string; text: string };
 async function search(q: string) {

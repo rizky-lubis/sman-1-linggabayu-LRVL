@@ -1,7 +1,7 @@
 import { T } from "@/components/Language";
 import CampusPhoto from "@/components/CampusPhoto";
 import Link from "next/link";
-import { profile } from "@/data/profile";
+import { profile } from "@/data/public-content";
 import styles from "../profile.module.css";
 export const metadata = { title: "Sejarah sekolah" };
 export default async function Page() {

@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Notice from "@/app/admin/Notice";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -35,26 +36,38 @@ export default async function ManageStaff({
   const status = params.status;
   return (
     <section className="paper manage staffAdmin">
-      <Link href="/admin">← Pengelola sekolah</Link>
-      <h1>Guru dan Tenaga Kependidikan</h1>
+      <Link href="/admin">
+        <T text={"← Pengelola sekolah"} />
+      </Link>
+      <h1>
+        <T text={"Guru dan Tenaga Kependidikan"} />
+      </h1>
       <div className="actions">
         <Link href="/guru" target="_blank">
-          Lihat halaman publik ↗
+          <T text={"Lihat halaman publik ↗"} />
         </Link>
-        <Link href="#daftar">Daftar pegawai ({all.length}) ↓</Link>
+        <Link href="#daftar">
+          <T text={"Daftar pegawai ("} />
+          {all.length}) ↓
+        </Link>
       </div>
       {status && Object.hasOwn(notices, status) && (
         <Notice key={status} status={status}>
-          {notices[status]}
+          <T text={notices[status]} />
         </Notice>
       )}
       {params.edit && !m ? (
         <p>
-          Data tidak ditemukan. <Link href="/admin/guru">Kembali</Link>
+          <T text={"Data tidak ditemukan."} />{" "}
+          <Link href="/admin/guru">
+            <T text={"Kembali"} />
+          </Link>
         </p>
       ) : (
         <>
-          <h2>{m ? "Edit data" : "Tambah data"}</h2>
+          <h2>
+            <T text={m ? "Edit data" : "Tambah data"} />
+          </h2>
           <form
             className="staffEditor"
             key={m?.version ?? "new"}
@@ -65,14 +78,18 @@ export default async function ManageStaff({
             <input type="hidden" name="action" value="save" />
             <div>
               <label>
-                Jenis pegawai
+                <T text={"Jenis pegawai"} />
                 <select name="group" defaultValue={m?.group ?? "Guru"}>
-                  <option>Guru</option>
-                  <option>Tenaga Kependidikan</option>
+                  <option value="Guru">
+                    <T text={"Guru"} />
+                  </option>
+                  <option value="Tenaga Kependidikan">
+                    <T text={"Tenaga Kependidikan"} />
+                  </option>
                 </select>
               </label>
               <label>
-                Nama lengkap dan gelar
+                <T text={"Nama lengkap dan gelar"} />
                 <input
                   required
                   name="name"
@@ -81,7 +98,7 @@ export default async function ManageStaff({
                 />
               </label>
               <label>
-                Jabatan
+                <T text={"Jabatan"} />
                 <input
                   required
                   name="position"
@@ -91,7 +108,7 @@ export default async function ManageStaff({
                 />
               </label>
               <label>
-                Mata pelajaran
+                <T text={"Mata pelajaran"} />
                 <input
                   name="subject"
                   maxLength={200}
@@ -106,38 +123,54 @@ export default async function ManageStaff({
                 current={m?.image ? photoUrl(m.image) : undefined}
               />
               <p>
-                JPG, PNG atau WebP hingga 8 MB. Jika belum ada foto, situs
-                menampilkan inisial.
+                <T
+                  text={
+                    "JPG, PNG atau WebP hingga 8 MB. Jika belum ada foto, situs menampilkan inisial."
+                  }
+                />
               </p>
               {m?.image && (
                 <label className="check">
-                  <input name="clearPhoto" type="checkbox" value="yes" /> Hapus
-                  foto saat disimpan
+                  <input name="clearPhoto" type="checkbox" value="yes" />{" "}
+                  <T text={"Hapus foto saat disimpan"} />
                 </label>
               )}
             </div>
             <div>
               <p>
-                Data langsung tampil di situs. Pastikan nama dan foto sudah
-                diizinkan untuk dipublikasikan.
+                <T
+                  text={
+                    "Data langsung tampil di situs. Pastikan nama dan foto sudah diizinkan untuk dipublikasikan."
+                  }
+                />
               </p>
               <div className="actions">
                 <Submit
                   text={m ? "Simpan perubahan" : "Tambah dan terbitkan"}
                 />
-                {m && <Link href="/admin/guru">Batal</Link>}
+                {m && (
+                  <Link href="/admin/guru">
+                    <T text={"Batal"} />
+                  </Link>
+                )}
               </div>
             </div>
           </form>
         </>
       )}
-      <h2 id="daftar">Daftar pegawai</h2>
+      <h2 id="daftar">
+        <T text={"Daftar pegawai"} />
+      </h2>
       <Search q={q} group={group} admin />
       {!results.length && (
         <p>
-          {all.length
-            ? "Tidak ada data yang cocok."
-            : "Belum ada pegawai yang ditambahkan."}
+          <T
+            text={
+              all.length
+                ? "Tidak ada data yang cocok."
+                : "Belum ada pegawai yang ditambahkan."
+            }
+          />
         </p>
       )}
       {results.map((row) => (
@@ -151,7 +184,9 @@ export default async function ManageStaff({
             <div className="actions">
               <Link href={"/admin/guru?edit=" + row.id}>Edit</Link>
               <details>
-                <summary>Hapus</summary>
+                <summary>
+                  <T text={"Hapus"} />
+                </summary>
                 <form action={updateStaff}>
                   <input type="hidden" name="action" value="delete" />
                   <input type="hidden" name="id" value={row.id} />
@@ -163,7 +198,7 @@ export default async function ManageStaff({
                       value="yes"
                       required
                     />
-                    Hapus permanen data dan foto {row.name}
+                    <T text={"Hapus permanen data dan foto"} /> {row.name}
                   </label>
                   <Submit text="Ya, hapus data" />
                 </form>

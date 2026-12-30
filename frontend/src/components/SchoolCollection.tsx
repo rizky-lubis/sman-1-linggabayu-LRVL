@@ -1,7 +1,7 @@
 import { T } from "@/components/Language";
 import Image from "next/image";
 import { photoUrl } from "@/data/photos";
-import { dateLabel } from "@/data/news";
+import { dateLabel } from "@/data/public-content";
 import type { Achievement, facilities, clubs } from "@/data/media";
 import styles from "@/app/profil/profile.module.css";
 type Listing =

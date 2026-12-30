@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Notice from "@/app/admin/Notice";
 import Link from "next/link";
 import Image from "next/image";
@@ -35,15 +36,17 @@ function Remove({
   const text = kind === "photo" ? "Hapus foto" : "Pulihkan gambar bawaan";
   return (
     <details>
-      <summary>{text}</summary>
+      <summary>
+        <T text={text} />
+      </summary>
       <form action={updateMedia}>
         <input type="hidden" name="kind" value={kind} />
         <input type="hidden" name="id" value={id} />
         <input type="hidden" name="action" value="remove" />
         <input type="hidden" name="version" value={version} />
         <label className="check">
-          <input type="checkbox" name="confirm" value="yes" required /> Hapus
-          permanen gambar yang diunggah
+          <input type="checkbox" name="confirm" value="yes" required />{" "}
+          <T text={"Hapus permanen gambar yang diunggah"} />
         </label>
         <Submit text={text} />
       </form>
@@ -62,32 +65,48 @@ export default async function Manage({
 
   return (
     <section className="paper manage">
-      <Link href="/admin">← Pengelola sekolah</Link>
-      <h1>Logo, beranda dan galeri</h1>
+      <Link href="/admin">
+        <T text={"← Pengelola sekolah"} />
+      </Link>
+      <h1>
+        <T text={"Logo, beranda dan galeri"} />
+      </h1>
       {status && Object.hasOwn(messages, status) && (
         <Notice key={status} status={status}>
-          {messages[status]}
+          <T text={messages[status]} />
         </Notice>
       )}
       <p>
-        JPG, PNG atau WebP hingga 8 MB per gambar. Gunakan foto yang sudah
-        diizinkan untuk publikasi. Gambar baru langsung menggantikan gambar lama
-        setelah disimpan.
+        <T
+          text={
+            "JPG, PNG atau WebP hingga 8 MB per gambar. Gunakan foto yang sudah diizinkan untuk publikasi. Gambar baru langsung menggantikan gambar lama setelah disimpan."
+          }
+        />
       </p>
       <div className="actions">
-        <Link href="#foto">Tambah foto kegiatan ↓</Link>
-        <Link href="/galeri">Lihat galeri →</Link>
+        <Link href="#foto">
+          <T text={"Tambah foto kegiatan ↓"} />
+        </Link>
+        <Link href="/galeri">
+          <T text={"Lihat galeri →"} />
+        </Link>
       </div>
       <div className="branding">
         {(["logo", "hero"] as const).map((kind) => {
           const id = data[kind];
           return (
             <section key={kind + (id || "")}>
-              <h2>{kind === "logo" ? "Logo sekolah" : "Foto beranda"}</h2>
+              <h2>
+                <T text={kind === "logo" ? "Logo sekolah" : "Foto beranda"} />
+              </h2>
               <p>
-                {kind === "logo"
-                  ? "Disarankan PNG persegi transparan."
-                  : "Gunakan foto lebar dengan objek di tengah."}
+                <T
+                  text={
+                    kind === "logo"
+                      ? "Disarankan PNG persegi transparan."
+                      : "Gunakan foto lebar dengan objek di tengah."
+                  }
+                />
               </p>
               <form action={updateMedia}>
                 <input type="hidden" name="kind" value={kind} />
@@ -107,7 +126,11 @@ export default async function Manage({
         })}
       </div>
       <section id="foto">
-        <h2>{selected ? "Sunting foto kegiatan" : "Tambah foto kegiatan"}</h2>
+        <h2>
+          <T
+            text={selected ? "Sunting foto kegiatan" : "Tambah foto kegiatan"}
+          />
+        </h2>
         <form
           action={updateMedia}
           key={selected?.version || data.photos.length}
@@ -121,7 +144,7 @@ export default async function Manage({
             current={selected ? photoUrl(selected.id, true) : undefined}
           />
           <label>
-            Judul kegiatan
+            <T text={"Judul kegiatan"} />
             <input
               name="title"
               required
@@ -130,7 +153,7 @@ export default async function Manage({
             />
           </label>
           <label>
-            Tanggal kegiatan
+            <T text={"Tanggal kegiatan"} />
             <input
               type="date"
               name="date"
@@ -139,7 +162,7 @@ export default async function Manage({
             />
           </label>
           <label>
-            Kategori
+            <T text={"Kategori"} />
             <select name="category" defaultValue={selected?.category}>
               {categories.map((c) => (
                 <option key={c}>{c}</option>
@@ -148,11 +171,18 @@ export default async function Manage({
           </label>
           <div className="actions">
             <Submit text={selected ? "Simpan perubahan" : "Terbitkan foto"} />
-            {selected && <Link href="/admin/media#foto">Batal</Link>}
+            {selected && (
+              <Link href="/admin/media#foto">
+                <T text={"Batal"} />
+              </Link>
+            )}
           </div>
         </form>
       </section>
-      <h2>Foto terbit ({data.photos.length})</h2>
+      <h2>
+        <T text={"Foto terbit ("} />
+        {data.photos.length})
+      </h2>
       {data.photos.map((p) => (
         <section className="photoEntry" key={p.version}>
           <Image
@@ -165,9 +195,11 @@ export default async function Manage({
           <div>
             <strong>{p.title}</strong>
             <br />
-            {p.category} · {p.date}
+            <T text={p.category} /> · {p.date}
             <br />
-            <Link href={"/admin/media?edit=" + p.id + "#foto"}>Sunting</Link>
+            <Link href={"/admin/media?edit=" + p.id + "#foto"}>
+              <T text={"Sunting"} />
+            </Link>
             <Remove kind="photo" id={p.id} version={p.version} />
           </div>
         </section>

@@ -1,7 +1,7 @@
 import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import Link from "next/link";
-import { media } from "@/data/media";
+import { media } from "@/data/public-content";
 import Gallery from "@/components/Gallery";
 export const metadata = { title: "Galeri kegiatan" };
 export default async function GalleryPage() {

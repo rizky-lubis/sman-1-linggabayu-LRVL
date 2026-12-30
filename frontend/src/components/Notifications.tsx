@@ -1,88 +1,66 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useEnglish } from "./Language";
-type Alert = { slug: string; title: string; version: string };
-const flag = "lb-alerts",
-  seen = "lb-notified";
-export default function Notifications({
-  refresh,
-}: {
-  refresh: (items: Alert[]) => void;
-}) {
+async function update(sub: PushSubscription, en: boolean, remove = false) {
+  const res = await fetch("/api/alerts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sub: sub.toJSON(), en, remove }),
+  });
+  if (!res.ok) throw Error();
+}
+export default function Notifications() {
   const en = useEnglish();
-  const [mode, set] = useState("idle");
+  const [mode, set] = useState("idle"),
+    [busy, working] = useState(false);
   useEffect(() => {
-    function sync() {
-      try {
-        set(
-          !("Notification" in window) ||
-            !("serviceWorker" in navigator) ||
-            !window.isSecureContext
-            ? "unsupported"
-            : Notification.permission === "denied"
-              ? "blocked"
-              : Notification.permission === "granted" &&
-                  localStorage.getItem(flag) === "on"
-                ? "on"
-                : "off",
-        );
-      } catch {
-        set("unsupported");
+    let active = true;
+    async function init() {
+      if (
+        !window.isSecureContext ||
+        !("Notification" in window) ||
+        !("serviceWorker" in navigator) ||
+        !("PushManager" in window)
+      )
+        return "unsupported";
+      if (Notification.permission === "denied") return "blocked";
+      const reg = await navigator.serviceWorker.getRegistration("/");
+      const sub = await reg?.pushManager.getSubscription();
+      if (!sub) return "off";
+      if (localStorage.getItem("lb-push") === "on") {
+        if (localStorage.getItem("lb-push-locale") !== String(en)) {
+          await update(sub, en);
+          localStorage.setItem("lb-push-locale", String(en));
+        }
+        return "on";
       }
+      return "off";
     }
-    sync();
-    window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
-  }, []);
-  useEffect(() => {
-    if (mode !== "on") return;
-    let stopped = false;
-    const check = async () => {
-      try {
-        const response = await fetch("/pengumuman.json", { cache: "no-store" });
-        if (!response.ok || stopped) return;
-        const items: Alert[] = await response.json();
-        if (stopped || localStorage.getItem(flag) !== "on") return;
-        refresh(items);
-        const previous: string[] = JSON.parse(
-          localStorage.getItem(seen) || "[]",
-        );
-        const latest = items.find((a) => !previous.includes(a.version));
-        if (!latest) return;
-        const reg = await navigator.serviceWorker.ready;
-        if (stopped || localStorage.getItem(flag) !== "on") return;
-        await reg.showNotification(
-          en ? "School announcement" : "Pengumuman sekolah",
-          {
-            body: latest.title,
-            tag: latest.version,
-            data: { path: "/berita/" + encodeURIComponent(latest.slug) },
-          },
-        );
-        localStorage.setItem(seen, JSON.stringify(items.map((a) => a.version)));
-      } catch {
-        /* Retry on the next poll. */
-      }
-    };
-    void navigator.serviceWorker
-      .register("/alerts-sw.js")
-      .then(check)
+    init()
+      .then((s) => {
+        if (active) set(s);
+      })
       .catch(() => {
-        if (!stopped) set("error");
+        if (active) set("error");
       });
-    const timer = setInterval(check, 60000);
-    window.addEventListener("focus", check);
     return () => {
-      stopped = true;
-      clearInterval(timer);
-      window.removeEventListener("focus", check);
+      active = false;
     };
-  }, [mode, en, refresh]);
-  if (mode === "idle") return null;
-  const toggle = async () => {
+  }, [en]);
+  async function toggle() {
+    working(true);
     try {
       if (mode === "on") {
-        localStorage.removeItem(flag);
+        const reg = await navigator.serviceWorker.getRegistration("/");
+        const sub = await reg?.pushManager.getSubscription();
+        if (sub) {
+          try {
+            await update(sub, en, true);
+          } finally {
+            await sub.unsubscribe();
+          }
+        }
+        localStorage.removeItem("lb-push");
         set("off");
         return;
       }
@@ -91,49 +69,67 @@ export default function Notifications({
         return;
       }
       await navigator.serviceWorker.register("/alerts-sw.js");
-      const res = await fetch("/pengumuman.json", { cache: "no-store" });
+      const reg = await navigator.serviceWorker.ready;
+      const res = await fetch("/api/alerts");
       if (!res.ok) throw Error();
-      const items: Alert[] = await res.json();
-      localStorage.setItem(seen, JSON.stringify(items.map((a) => a.version)));
-      localStorage.setItem(flag, "on");
+      const { key } = await res.json();
+      const sub =
+        (await reg.pushManager.getSubscription()) ??
+        (await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: key,
+        }));
+      await update(sub, en);
+      localStorage.setItem("lb-push", "on");
+      localStorage.setItem("lb-push-locale", String(en));
       set("on");
     } catch {
       set("error");
+    } finally {
+      working(false);
     }
-  };
+  }
+  if (mode === "idle") return null;
   return (
     <div className="notifyChoice">
-      {mode === "unsupported" ? (
-        en ? (
-          "This browser does not support notifications."
-        ) : (
-          "Browser ini tidak mendukung notifikasi."
-        )
-      ) : mode === "blocked" ? (
+      {mode === "blocked" ? (
         en ? (
           "Allow notifications in browser settings."
         ) : (
           "Izinkan notifikasi di pengaturan browser."
         )
+      ) : mode === "unsupported" ? (
+        en ? (
+          "Push notifications are unavailable on this browser."
+        ) : (
+          "Browser ini belum mendukung notifikasi push."
+        )
       ) : (
         <>
-          <button type="button" aria-pressed={mode === "on"} onClick={toggle}>
-            {mode === "on"
-              ? en
-                ? "Turn off notifications"
-                : "Matikan notifikasi"
-              : en
-                ? "Enable browser notifications"
-                : "Aktifkan notifikasi browser"}
+          <button
+            type="button"
+            disabled={busy}
+            onClick={toggle}
+            aria-pressed={mode === "on"}
+          >
+            {busy
+              ? "…"
+              : mode === "on"
+                ? en
+                  ? "Turn off notifications"
+                  : "Matikan notifikasi"
+                : en
+                  ? "Enable browser notifications"
+                  : "Aktifkan notifikasi browser"}
           </button>
           <p role="status">
             {mode === "error"
               ? en
-                ? "Unable to enable. Try again."
-                : "Gagal mengaktifkan. Coba kembali."
+                ? "Could not update. Please try again."
+                : "Gagal memperbarui. Silakan coba lagi."
               : en
-                ? "Checks for announcements every minute while the site is open."
-                : "Memeriksa pengumuman setiap menit selama situs terbuka."}
+                ? "Get announcements even with this tab closed, on supported devices."
+                : "Terima pengumuman meski tab ditutup, pada perangkat yang mendukung."}
           </p>
         </>
       )}

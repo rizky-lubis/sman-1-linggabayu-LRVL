@@ -1,7 +1,9 @@
+import { after } from "next/server";
+import { notify } from "@/data/push";
 import { T } from "@/components/Language";
 import { LanguageProvider } from "@/components/Language";
 import { cookies } from "next/headers";
-import { publishedPosts } from "@/data/news";
+import { publishedPosts } from "@/data/public-content";
 import SchoolTools, { LanguageShortcut } from "@/components/SchoolTools";
 
 import Link from "next/link";
@@ -16,8 +18,8 @@ import "./services.css";
 import "./refinement.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { profile } from "@/data/profile";
-import { media } from "@/data/media";
+import { profile } from "@/data/public-content";
+import { media } from "@/data/public-content";
 import { photoUrl, defaults } from "@/data/photos";
 export const dynamic = "force-dynamic";
 async function logoUrl() {
@@ -46,7 +48,19 @@ export default async function Layout({
   children: React.ReactNode;
 }) {
   const en = (await cookies()).get("school-lang")?.value === "en";
-  const alerts = (await publishedPosts())
+  const posts = await publishedPosts();
+  after(async () => {
+    if (
+      posts.some(
+        (p) =>
+          p.category === "Pengumuman" &&
+          p.publishAt &&
+          Date.now() - Date.parse(p.publishAt) < 86400000,
+      )
+    )
+      await notify();
+  });
+  const alerts = posts
     .filter((p) => p.category === "Pengumuman")
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 3)

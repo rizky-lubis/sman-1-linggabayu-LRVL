@@ -1,3 +1,4 @@
+import { updateTag } from "next/cache";
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { session } from "./access";
@@ -16,6 +17,7 @@ type Entry = { time: string; actor: string; area: string; detail: string };
 export type Portal = {
   open?: boolean;
   panorama?: string;
+  translations?: Record<string, string>;
   docs?: DocumentLink[];
   students?: Application[];
   log?: Entry[];
@@ -28,6 +30,16 @@ function apply(p: Portal, form: FormData, actor: string) {
     students = (p.students ??= []);
   let detail = "";
   switch (action) {
+    case "translate": {
+      const text = f("translation");
+      if (!/^[a-f0-9]{64}$/.test(id) || text.length > 20000) return "invalid";
+      if (Array.isArray(p.translations)) p.translations = {};
+      const values = (p.translations ??= {});
+      if (text) values[id] = text;
+      else delete values[id];
+      detail = "English · " + id.slice(0, 8);
+      break;
+    }
     case "panorama":
       p.panorama = f("panorama");
       detail = "Panorama tur diperbarui";
@@ -154,14 +166,16 @@ export async function changeService(form: FormData) {
     if (!width || !height || Math.abs(width / height - 2) > 0.025)
       return "ratio";
   }
-  return update((p) => apply(p, form, user.name));
+  const result = await update((p) => apply(p, form, user.name));
+  updateTag("public-school");
+  return result;
 }
 export async function register(form: FormData) {
   const res = await request("apply", form);
   if (!res.ok) return "invalid";
   return (await res.json()).status as string;
 }
-import { request } from "./api";
+import { request, publicSite } from "./api";
 async function load() {
   const res = await request("services", undefined, true);
   if (!res.ok) throw Error("Layanan tidak tersedia");
@@ -183,8 +197,8 @@ async function update(fn: (p: Portal) => string) {
   throw Error("Layanan sibuk");
 }
 export async function services() {
-  const { open, docs, panorama } = (await load()).state;
-  return { open, docs, panorama };
+  const { open, docs, panorama, translations } = (await publicSite()).services;
+  return { open, docs, panorama, translations };
 }
 export async function adminServices() {
   const user = await session();

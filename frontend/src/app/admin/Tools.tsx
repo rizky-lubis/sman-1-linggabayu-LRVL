@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Notice from "./Notice";
 const messages: Record<string, string> = {
   saved: "Berhasil disimpan.",
@@ -13,7 +14,7 @@ const messages: Record<string, string> = {
 export function Feedback({ status }: { status?: string }) {
   return status && Object.hasOwn(messages, status) ? (
     <Notice key={status} status={status}>
-      {messages[status]}
+      <T text={messages[status]} />
     </Notice>
   ) : null;
 }
@@ -36,14 +37,17 @@ export function Remove({
 }) {
   return (
     <details>
-      <summary>Hapus</summary>
+      <summary>
+        <T text={"Hapus"} />
+      </summary>
       <form action={action}>
         <Identity item={item} />
         <label>
-          <input name="confirm" type="checkbox" required /> Hapus {label}?
+          <input name="confirm" type="checkbox" required /> <T text={"Hapus"} />{" "}
+          <T text={label} />?
         </label>
         <button name="action" value="delete">
-          Ya, hapus
+          <T text={"Ya, hapus"} />
         </button>
       </form>
     </details>

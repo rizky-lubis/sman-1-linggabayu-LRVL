@@ -3,7 +3,7 @@ import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import SchoolCollection from "@/components/SchoolCollection";
 import Link from "next/link";
-import { achievements } from "@/data/media";
+import { achievements } from "@/data/public-content";
 
 export const metadata = { title: "Prestasi siswa" };
 export default async function Prestasi({

@@ -11,8 +11,10 @@ export type Query = {
   edit?: string;
   status?: string;
 };
-export async function filterStaff(params: Query) {
-  const all = await staffList();
+export async function filterStaff(params: Query, localize = false) {
+  const all = localize
+    ? await (await import("@/data/public-content")).staffList()
+    : await staffList();
   const q = String(params.q ?? "")
     .trim()
     .slice(0, 100);

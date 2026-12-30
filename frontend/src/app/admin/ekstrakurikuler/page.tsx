@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Notice from "@/app/admin/Notice";
 import Image from "next/image";
 import Link from "next/link";
@@ -45,19 +46,26 @@ export default async function ManageClubs({
     : selected;
   return (
     <section className="paper manage">
-      <Link href="/admin">← Pengelola sekolah</Link>
-      <h1>Ekstrakurikuler</h1>
+      <Link href="/admin">
+        <T text={"← Pengelola sekolah"} />
+      </Link>
+      <h1>
+        <T text={"Ekstrakurikuler"} />
+      </h1>
       <div className="actions">
         <Link href="/ekstrakurikuler" target="_blank">
-          Lihat halaman publik ↗
+          <T text={"Lihat halaman publik ↗"} />
         </Link>
-        <Link href="#daftar">Daftar kegiatan ({list.length}) ↓</Link>
+        <Link href="#daftar">
+          <T text={"Daftar kegiatan ("} />
+          {list.length}) ↓
+        </Link>
       </div>
       {suggest && (
         <p>
           {pramuka ? (
             <>
-              Draf dari{" "}
+              <T text={"Draf dari"} />{" "}
               <a
                 href="https://www.facebook.com/profile.php?id=100079505067489"
                 target="_blank"
@@ -65,13 +73,13 @@ export default async function ManageClubs({
               >
                 Pramuka Smansa Lingga Bayu
               </a>
-              . Periksa{" "}
+              <T text={". Periksa"} />{" "}
               <a
                 href="https://www.facebook.com/permalink.php?story_fbid=pfbid0XifmU7NXbUa9zmyKzadenhe7VX6WcaYw4FrNAieQnJAVutRDW4MNPU1jbPMUQwQrl&id=100079505067489"
                 target="_blank"
                 rel="noopener"
               >
-                jadwal latihan
+                <T text={"jadwal latihan"} />
               </a>
               .{" "}
               <a
@@ -79,33 +87,44 @@ export default async function ManageClubs({
                 target="_blank"
                 rel="noopener"
               >
-                Unggahan sebelumnya
+                <T text={"Unggahan sebelumnya"} />
               </a>{" "}
-              menyebut Kak Roihan. Lengkapi nama pembina saat ini, jam latihan,
-              dan foto sebelum menerbitkan.{" "}
-              <Link href="/admin/ekstrakurikuler">Kosongkan formulir</Link>
+              <T
+                text={
+                  "menyebut Kak Roihan. Lengkapi nama pembina saat ini, jam latihan, dan foto sebelum menerbitkan."
+                }
+              />{" "}
+              <Link href="/admin/ekstrakurikuler">
+                <T text={"Kosongkan formulir"} />
+              </Link>
             </>
           ) : (
             <Link href="/admin/ekstrakurikuler?draft=pramuka">
-              Gunakan draf Pramuka dari Facebook →
+              <T text={"Gunakan draf Pramuka dari Facebook →"} />
             </Link>
           )}
         </p>
       )}
       {status && Object.hasOwn(messages, status) && (
         <Notice key={status} status={status}>
-          {messages[status]}
+          <T text={messages[status]} />
         </Notice>
       )}
       {edit && !selected ? (
         <p>
-          Kegiatan tidak ditemukan.{" "}
-          <Link href="/admin/ekstrakurikuler">Kembali</Link>
+          <T text={"Kegiatan tidak ditemukan."} />{" "}
+          <Link href="/admin/ekstrakurikuler">
+            <T text={"Kembali"} />
+          </Link>
         </p>
       ) : (
         <>
           <h2>
-            {selected ? "Edit ekstrakurikuler" : "Tambah ekstrakurikuler"}
+            <T
+              text={
+                selected ? "Edit ekstrakurikuler" : "Tambah ekstrakurikuler"
+              }
+            />
           </h2>
           <form
             action={updateClub}
@@ -120,7 +139,7 @@ export default async function ManageClubs({
               value={selected?.version ?? ""}
             />
             <label>
-              Nama ekstrakurikuler
+              <T text={"Nama ekstrakurikuler"} />
               <input
                 name="name"
                 required
@@ -129,7 +148,7 @@ export default async function ManageClubs({
               />
             </label>
             <label>
-              Pembina
+              <T text={"Pembina"} />
               <input
                 name="advisor"
                 required
@@ -139,7 +158,7 @@ export default async function ManageClubs({
               />
             </label>
             <label>
-              Jadwal kegiatan
+              <T text={"Jadwal kegiatan"} />
               <textarea
                 name="schedule"
                 rows={3}
@@ -150,11 +169,14 @@ export default async function ManageClubs({
               />
             </label>
             <p>
-              Gunakan satu baris untuk setiap jadwal. Cantumkan hari, jam, dan
-              lokasi kegiatan.
+              <T
+                text={
+                  "Gunakan satu baris untuk setiap jadwal. Cantumkan hari, jam, dan lokasi kegiatan."
+                }
+              />
             </p>
             <label>
-              Deskripsi kegiatan
+              <T text={"Deskripsi kegiatan"} />
               <textarea
                 name="description"
                 required
@@ -168,23 +190,40 @@ export default async function ManageClubs({
               current={selected ? photoUrl(selected.image, true) : undefined}
             />
             <p>
-              Gunakan foto kegiatan yang diizinkan untuk publikasi dalam format
-              JPG, PNG atau WebP hingga 8 MB.{" "}
-              {selected
-                ? "Biarkan pilihan berkas kosong untuk mempertahankan foto lama."
-                : "Data akan langsung tampil di situs."}
+              <T
+                text={
+                  "Gunakan foto kegiatan yang diizinkan untuk publikasi dalam format JPG, PNG atau WebP hingga 8 MB."
+                }
+              />{" "}
+              <T
+                text={
+                  selected
+                    ? "Biarkan pilihan berkas kosong untuk mempertahankan foto lama."
+                    : "Data akan langsung tampil di situs."
+                }
+              />
             </p>
             <div className="actions">
               <Submit
                 text={selected ? "Simpan perubahan" : "Tambah dan terbitkan"}
               />
-              {selected && <Link href="/admin/ekstrakurikuler">Batal</Link>}
+              {selected && (
+                <Link href="/admin/ekstrakurikuler">
+                  <T text={"Batal"} />
+                </Link>
+              )}
             </div>
           </form>
         </>
       )}
-      <h2 id="daftar">Daftar kegiatan</h2>
-      {!list.length && <p>Belum ada ekstrakurikuler yang ditambahkan.</p>}
+      <h2 id="daftar">
+        <T text={"Daftar kegiatan"} />
+      </h2>
+      {!list.length && (
+        <p>
+          <T text={"Belum ada ekstrakurikuler yang ditambahkan."} />
+        </p>
+      )}
       {list.map((item) => (
         <section className="photoEntry facilityEntry" key={item.version}>
           <Image
@@ -196,18 +235,23 @@ export default async function ManageClubs({
           />
           <div>
             <h3>{item.name}</h3>
-            <strong>Pembina {item.advisor}</strong>
+            <strong>
+              <T text={"Pembina"} /> {item.advisor}
+            </strong>
             <p>{item.schedule}</p>
             <Link href={"/admin/ekstrakurikuler?edit=" + item.id}>Edit</Link>
             <details>
-              <summary>Hapus</summary>
+              <summary>
+                <T text={"Hapus"} />
+              </summary>
               <form action={updateClub}>
                 <input type="hidden" name="id" value={item.id} />
                 <input type="hidden" name="version" value={item.version} />
                 <input type="hidden" name="action" value="delete" />
                 <label className="check">
                   <input type="checkbox" required name="confirm" value="yes" />
-                  Hapus permanen {item.name} beserta fotonya
+                  <T text={"Hapus permanen"} /> {item.name}{" "}
+                  <T text={"beserta fotonya"} />
                 </label>
                 <Submit text="Ya, hapus ekstrakurikuler" />
               </form>

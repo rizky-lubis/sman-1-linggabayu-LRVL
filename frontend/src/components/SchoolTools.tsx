@@ -97,7 +97,7 @@ export default function SchoolTools({ alerts: initial }: { alerts: Alert[] }) {
         <Link href="/berita?jenis=Pengumuman" onClick={close}>
           <T text="Lihat semua pengumuman" /> →
         </Link>
-        <Notifications refresh={refresh} />
+        <Notifications />
         <h2>
           <T text="Bahasa dan aksesibilitas" />
         </h2>
@@ -116,7 +116,10 @@ export default function SchoolTools({ alerts: initial }: { alerts: Alert[] }) {
           <option value="en">English</option>
         </select>
         {en && (
-          <p>School records and posts are shown in their original language.</p>
+          <p>
+            Where an English translation is unavailable, the original text is
+            shown.
+          </p>
         )}
         {["Teks besar", "Kontras tinggi", "Kurangi gerakan"].map((label, i) => (
           <label key={label}>

@@ -1,9 +1,9 @@
 import { T } from "@/components/Language";
 import Link from "next/link";
 import Image from "next/image";
-import { media } from "@/data/media";
+import { media } from "@/data/public-content";
 import { photoUrl } from "@/data/photos";
-import { dateLabel, type Post } from "@/data/news";
+import { dateLabel, type Post } from "@/data/public-content";
 import styles from "../profil/profile.module.css";
 export default async function NewsFeed({ posts }: { posts: Post[] }) {
   const photos = new Set((await media()).photos.map((p) => p.id));

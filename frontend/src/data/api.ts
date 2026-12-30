@@ -1,3 +1,4 @@
+import { updateTag } from "next/cache";
 import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
@@ -13,6 +14,10 @@ type Site = {
   posts: Post[];
   agenda: EventItem[];
   hasAccounts: boolean;
+  services: Pick<
+    import("./services").Portal,
+    "open" | "docs" | "panorama" | "translations"
+  >;
 };
 type Dashboard = {
   user: { name: string; role: Role };
@@ -42,7 +47,9 @@ export async function request(path: string, data?: FormData, auth = false) {
     headers,
     method: data ? "POST" : "GET",
     body,
-    cache: "no-store",
+    ...(!auth && !data && path === "school"
+      ? { next: { revalidate: 5, tags: ["public-school"] } }
+      : { cache: "no-store" as const }),
     redirect: "error",
     signal: AbortSignal.timeout(60000),
   });
@@ -65,6 +72,7 @@ export async function manage(
 ): Promise<string> {
   const res = await request("manage/" + resource, data, true);
   if (!res.ok) throw Error("API admin " + res.status);
+  updateTag("public-school");
   return (await res.json()).status;
 }
 async function setSession(token: string) {

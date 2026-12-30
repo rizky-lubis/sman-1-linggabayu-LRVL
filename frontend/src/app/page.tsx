@@ -1,14 +1,14 @@
 import { T } from "@/components/Language";
-import { events, today } from "@/data/office";
+import { events, today } from "@/data/public-content";
 import CampusSlides from "@/components/CampusSlides";
 import { LatestAwards } from "@/components/Awards";
 import Gallery from "@/components/Gallery";
-import { media } from "@/data/media";
+import { media } from "@/data/public-content";
 import { photoUrl, defaults } from "@/data/photos";
 import Link from "next/link";
 import Image from "next/image";
-import { publishedPosts, dateLabel, type Post } from "@/data/news";
-import { profile } from "@/data/profile";
+import { publishedPosts, dateLabel, type Post } from "@/data/public-content";
+import { profile } from "@/data/public-content";
 export const dynamic = "force-dynamic";
 
 function Stories({

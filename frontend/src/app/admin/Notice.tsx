@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/Language";
+
 import { useEffect, useState } from "react";
 export default function Notice({
   status,
@@ -30,7 +32,9 @@ export default function Notice({
       data-ok={success}
       role={success ? "status" : "alert"}
     >
-      <b aria-hidden>{success ? "✓" : "!"}</b>
+      <b aria-hidden>
+        <T text={success ? "✓" : "!"} />
+      </b>
       <span>{children}</span>
       <button
         type="button"

@@ -1,7 +1,7 @@
 import { T } from "@/components/Language";
 import Image from "next/image";
 import Link from "next/link";
-import { media } from "@/data/media";
+import { media } from "@/data/public-content";
 import { photoUrl } from "@/data/photos";
 export default async function Principal({
   name,

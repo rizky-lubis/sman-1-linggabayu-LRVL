@@ -1,4 +1,5 @@
 "use client";
+import adminEnglish from "./admin-en";
 import { createContext, useContext } from "react";
 const english: Record<string, string> = {
   "SPMB · Layanan sekolah": "Admissions · School services",
@@ -295,8 +296,10 @@ export function LanguageProvider({
 export function useEnglish() {
   return useContext(Language);
 }
-export function T({ text }: { text: string }) {
-  const en = useEnglish();
+export function translate(text: string, en: boolean) {
+  if (en && text.startsWith("Terjadwal · "))
+    return text.replace("Terjadwal", "Scheduled");
+  if (en && Object.hasOwn(adminEnglish, text)) return adminEnglish[text];
   const key = text
     .trim()
     .replace(/^[←→]+\s*|\s*[→↗↓]+$/g, "")
@@ -304,4 +307,8 @@ export function T({ text }: { text: string }) {
   return en && Object.hasOwn(english, key)
     ? text.replace(key, english[key])
     : text;
+}
+
+export function T({ text }: { text: string }) {
+  return translate(text, useEnglish());
 }

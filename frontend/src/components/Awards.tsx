@@ -1,9 +1,9 @@
 import { T } from "@/components/Language";
 import Image from "next/image";
 import Link from "next/link";
-import { achievements, type Achievement } from "@/data/media";
+import { achievements, type Achievement } from "@/data/public-content";
 import { photoUrl } from "@/data/photos";
-import { dateLabel } from "@/data/news";
+import { dateLabel } from "@/data/public-content";
 
 export async function LatestAwards() {
   const items = (await achievements()).slice(0, 3);

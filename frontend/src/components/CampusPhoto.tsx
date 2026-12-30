@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { media } from "@/data/media";
+import { media } from "@/data/public-content";
 import { photoUrl } from "@/data/photos";
 
 export default async function CampusPhoto({ section }: { section: string }) {

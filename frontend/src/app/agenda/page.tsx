@@ -1,6 +1,6 @@
 import { T } from "@/components/Language";
 import Link from "next/link";
-import { events, today } from "@/data/office";
+import { events, today } from "@/data/public-content";
 import Calendar from "./Calendar";
 import styles from "../profil/profile.module.css";
 import "./agenda.css";

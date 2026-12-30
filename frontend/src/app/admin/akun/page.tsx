@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { accounts, allowed } from "@/data/access";
@@ -15,18 +16,27 @@ export default async function Users({
     user = list.find((a) => a.id === edit);
   return (
     <section className="paper manage work">
-      <small>Keamanan</small>
-      <h1>Akun pengelola</h1>
+      <small>
+        <T text={"Keamanan"} />
+      </small>
+      <h1>
+        <T text={"Akun pengelola"} />
+      </h1>
       <Feedback status={status} />
       <p>
-        Admin dapat mengelola seluruh konten. Editor dapat menerbitkan berita
-        dan agenda. Hanya pemilik yang mengatur akun serta cadangan.
+        <T
+          text={
+            "Admin dapat mengelola seluruh konten. Editor dapat menerbitkan berita dan agenda. Hanya pemilik yang mengatur akun serta cadangan."
+          }
+        />
       </p>
       <form action={accountAction} key={user?.version || "new"}>
-        <h2>{user ? "Ubah akun" : "Tambah akun"}</h2>
+        <h2>
+          <T text={user ? "Ubah akun" : "Tambah akun"} />
+        </h2>
         <Identity item={user} />
         <label>
-          Nama pengguna
+          <T text={"Nama pengguna"} />
           <input
             name="username"
             minLength={3}
@@ -37,18 +47,22 @@ export default async function Users({
           />
         </label>
         <small>
-          3–32 karakter. Gunakan huruf, angka, titik, garis bawah atau tanda
-          hubung. Awali dengan huruf atau angka.
+          <T
+            text={
+              "3–32 karakter. Gunakan huruf, angka, titik, garis bawah atau tanda hubung. Awali dengan huruf atau angka."
+            }
+          />
         </small>
         <label>
-          Hak akses
+          <T text={"Hak akses"} />
           <select name="role" defaultValue={user?.role || "editor"}>
             <option value="editor">Editor</option>
             <option value="admin">Admin</option>
           </select>
         </label>
         <label>
-          Kata sandi {user ? "baru (kosongkan jika tetap)" : ""}
+          <T text={"Kata sandi"} />{" "}
+          <T text={user ? "baru (kosongkan jika tetap)" : ""} />
           <input
             name="password"
             type="password"
@@ -59,10 +73,19 @@ export default async function Users({
             placeholder="Minimal 12 karakter"
           />
         </label>
-        <button>Simpan akun</button>{" "}
-        {user && <Link href="/admin/akun">Batal</Link>}
+        <button>
+          <T text={"Simpan akun"} />
+        </button>{" "}
+        {user && (
+          <Link href="/admin/akun">
+            <T text={"Batal"} />
+          </Link>
+        )}
       </form>
-      <h2>Akun tambahan ({list.length})</h2>
+      <h2>
+        <T text={"Akun tambahan ("} />
+        {list.length})
+      </h2>
       {list.map((a) => (
         <div className="officeItem" key={a.version}>
           <strong>
@@ -72,7 +95,13 @@ export default async function Users({
           <Remove item={a} action={accountAction} label={a.name} />
         </div>
       ))}
-      <p>Perubahan atau penghapusan akun mengakhiri sesi akun tersebut.</p>
+      <p>
+        <T
+          text={
+            "Perubahan atau penghapusan akun mengakhiri sesi akun tersebut."
+          }
+        />
+      </p>
     </section>
   );
 }

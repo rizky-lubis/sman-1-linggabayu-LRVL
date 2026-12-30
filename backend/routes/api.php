@@ -14,3 +14,5 @@ Route::match(['get','post'],'services',[Api::class,'services']);
 Route::post('apply',[Api::class,'apply']);
 
 Route::post('track',[Api::class,'track']);
+
+Route::match(['get','post'],'webpush',[Api::class,'webpush']);

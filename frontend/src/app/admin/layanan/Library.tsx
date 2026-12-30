@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/Language";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -20,7 +22,9 @@ export default function Library({
         value={text}
         onChange={(e) => set(e.target.value)}
       />
-      <p>{visible.length} foto · pilih untuk mengelola</p>
+      <p>
+        {visible.length} <T text={"foto · pilih untuk mengelola"} />
+      </p>
       <div className="assetWall">
         {visible.map((p, i) => (
           <Link key={i} href={p.href}>

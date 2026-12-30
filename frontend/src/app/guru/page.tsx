@@ -1,7 +1,7 @@
 import { T } from "@/components/Language";
 import SchoolPage from "@/components/SchoolPage";
 import styles from "../profil/profile.module.css";
-import { profile } from "@/data/profile";
+import { profile } from "@/data/public-content";
 import CampusPhoto from "@/components/CampusPhoto";
 import Link from "next/link";
 import { filterStaff, Search, Portrait, type Query } from "@/components/Staff";
@@ -11,7 +11,10 @@ export default async function Directory({
 }: {
   searchParams: Promise<Query>;
 }) {
-  const { all, results, q, group } = await filterStaff(await searchParams);
+  const { all, results, q, group } = await filterStaff(
+    await searchParams,
+    true,
+  );
   return (
     <SchoolPage title="Guru dan Tenaga Kependidikan" back="/profil">
       <section className={styles.vision}>

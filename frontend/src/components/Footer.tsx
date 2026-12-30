@@ -2,7 +2,7 @@ import { T } from "@/components/Language";
 import { Theme } from "./Experience";
 import Crest from "./Crest";
 import Link from "next/link";
-import { profile } from "@/data/profile";
+import { profile } from "@/data/public-content";
 export default async function Footer({ logo }: { logo: string }) {
   const s = await profile();
   return (

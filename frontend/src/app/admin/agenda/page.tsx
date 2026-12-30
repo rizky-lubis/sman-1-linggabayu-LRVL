@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { allowed } from "@/data/access";
@@ -16,15 +17,23 @@ export default async function Agenda({
     item = list.find((a) => a.id === edit);
   return (
     <section className="paper manage work">
-      <small>Kegiatan sekolah</small>
-      <h1>Kelola agenda</h1>
+      <small>
+        <T text={"Kegiatan sekolah"} />
+      </small>
+      <h1>
+        <T text={"Kelola agenda"} />
+      </h1>
       <Feedback status={status} />
-      <Link href="/agenda">Lihat kalender publik ↗</Link>
+      <Link href="/agenda">
+        <T text={"Lihat kalender publik ↗"} />
+      </Link>
       <form action={eventAction} key={item?.version || "new"}>
-        <h2>{item ? "Edit kegiatan" : "Tambah kegiatan"}</h2>
+        <h2>
+          <T text={item ? "Edit kegiatan" : "Tambah kegiatan"} />
+        </h2>
         <Identity item={item} />
         <label>
-          Nama kegiatan
+          <T text={"Nama kegiatan"} />
           <input
             name="title"
             required
@@ -34,7 +43,7 @@ export default async function Agenda({
         </label>
         <div className="officePair">
           <label>
-            Tanggal
+            <T text={"Tanggal"} />
             <input
               type="date"
               name="date"
@@ -45,16 +54,16 @@ export default async function Agenda({
             />
           </label>
           <label>
-            Jam mulai (WIB, opsional)
+            <T text={"Jam mulai (WIB, opsional)"} />
             <input type="time" name="time" defaultValue={item?.time} />
           </label>
         </div>
         <label>
-          Tempat
+          <T text={"Tempat"} />
           <input name="place" maxLength={140} defaultValue={item?.place} />
         </label>
         <label>
-          Keterangan
+          <T text={"Keterangan"} />
           <textarea
             name="note"
             rows={3}
@@ -62,10 +71,19 @@ export default async function Agenda({
             defaultValue={item?.note}
           />
         </label>
-        <button>Simpan dan terbitkan</button>{" "}
-        {item && <Link href="/admin/agenda">Batal</Link>}
+        <button>
+          <T text={"Simpan dan terbitkan"} />
+        </button>{" "}
+        {item && (
+          <Link href="/admin/agenda">
+            <T text={"Batal"} />
+          </Link>
+        )}
       </form>
-      <h2>Daftar agenda ({list.length})</h2>
+      <h2>
+        <T text={"Daftar agenda ("} />
+        {list.length})
+      </h2>
       {list.map((a) => (
         <div className="officeItem" key={a.version}>
           <div>

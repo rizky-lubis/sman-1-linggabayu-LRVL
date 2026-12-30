@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import { publicSite } from "@/data/api";
 import { defaults, photoUrl } from "@/data/photos";
 import SignIn from "./SignIn";
@@ -66,15 +67,18 @@ export default async function Admin({
       )}
       {user && (
         <small>
-          {user.name} · {user.role === "owner" ? "Akses penuh" : user.role}
+          <T text={user.name} /> ·{" "}
+          <T text={user.role === "owner" ? "Akses penuh" : user.role} />
         </small>
       )}
-      <h1>{logged ? "Dasbor sekolah" : "Pengelola sekolah"}</h1>
+      <h1>
+        <T text={logged ? "Dasbor sekolah" : "Pengelola sekolah"} />
+      </h1>
       {status &&
         !(logged && status === "masuk") &&
         Object.hasOwn(messages, status) && (
           <Notice key={status} status={status}>
-            {messages[status]}
+            <T text={messages[status]} />
           </Notice>
         )}
       {!logged ? (
@@ -87,16 +91,18 @@ export default async function Admin({
         <>
           <div className="adminTop">
             <Link href={post ? "/admin#editor" : "#editor"} className="button">
-              + Tulis berita
+              <T text={"+ Tulis berita"} />
             </Link>
             <form action={logout}>
-              <button className="secondary">Keluar</button>
+              <button className="secondary">
+                <T text={"Keluar"} />
+              </button>
             </form>
           </div>
           <Traffic />
           {user?.role !== "editor" && (
             <Link className="serviceLink" href="/admin/layanan">
-              Pendaftaran, dokumen, media & riwayat →
+              <T text={"Pendaftaran, dokumen, media & riwayat →"} />
             </Link>
           )}
           <div className="metrics">
@@ -105,19 +111,24 @@ export default async function Admin({
               .map(([label, value, href]) => (
                 <Link key={label} href={href}>
                   <b>{value}</b>
-                  {label}
+                  <T text={label} />
                 </Link>
               ))}
           </div>
           <div className="heading" id="editor">
-            <h2>{post ? "Sunting tulisan" : "Tulisan baru"}</h2>
-            <Link href="#posts">Semua tulisan ({posts.length}) ↓</Link>
+            <h2>
+              <T text={post ? "Sunting tulisan" : "Tulisan baru"} />
+            </h2>
+            <Link href="#posts">
+              <T text={"Semua tulisan ("} />
+              {posts.length}) ↓
+            </Link>
           </div>
           <form key={post?.version || "new"} action={save}>
             <input type="hidden" name="slug" value={post?.slug || ""} />
             <input type="hidden" name="version" value={post?.version || ""} />
             <label>
-              Judul
+              <T text={"Judul"} />
               <input
                 name="title"
                 required
@@ -126,16 +137,24 @@ export default async function Admin({
               />
             </label>
             <label>
-              Kategori
+              <T text={"Kategori"} />
               <select name="category" defaultValue={post?.category}>
-                <option>Berita</option>
-                <option>Pengumuman</option>
-                <option>Prestasi</option>
-                <option>Ekstrakurikuler</option>
+                <option value="Berita">
+                  <T text={"Berita"} />
+                </option>
+                <option value="Pengumuman">
+                  <T text={"Pengumuman"} />
+                </option>
+                <option value="Prestasi">
+                  <T text={"Prestasi"} />
+                </option>
+                <option value="Ekstrakurikuler">
+                  <T text={"Ekstrakurikuler"} />
+                </option>
               </select>
             </label>
             <label>
-              Foto berita dari galeri
+              <T text={"Foto berita dari galeri"} />
               <select
                 name="photoId"
                 defaultValue={
@@ -144,7 +163,9 @@ export default async function Admin({
                     : ""
                 }
               >
-                <option value="">Tanpa foto</option>
+                <option value="">
+                  <T text={"Tanpa foto"} />
+                </option>
                 {photos.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.title}
@@ -153,7 +174,7 @@ export default async function Admin({
               </select>
             </label>
             <label>
-              Isi tulisan
+              <T text={"Isi tulisan"} />
               <textarea
                 name="body"
                 required
@@ -163,11 +184,16 @@ export default async function Admin({
               />
             </label>
             <p>
-              Hindari data pribadi murid. Menyimpan sebagai draf akan menarik
-              tulisan dari situs.
+              <T
+                text={
+                  "Hindari data pribadi murid. Menyimpan sebagai draf akan menarik tulisan dari situs."
+                }
+              />
             </p>
             <label>
-              Waktu terbit (WIB) · kosongkan untuk langsung terbit
+              <T
+                text={"Waktu terbit (WIB) · kosongkan untuk langsung terbit"}
+              />
               <input
                 type="datetime-local"
                 name="publishAt"
@@ -183,17 +209,23 @@ export default async function Admin({
             <div className="actions">
               <ArticlePreview />
               <button name="action" value="draft" className="secondary">
-                Simpan draf
+                <T text={"Simpan draf"} />
               </button>
               <button name="action" value="publish">
-                Terbitkan
+                <T text={"Terbitkan"} />
               </button>
-              {post && <Link href="/admin">Batal</Link>}
+              {post && (
+                <Link href="/admin">
+                  <T text={"Batal"} />
+                </Link>
+              )}
             </div>
           </form>
           {post && user && user.role !== "editor" && (
             <details key={post.version}>
-              <summary>Hapus tulisan</summary>
+              <summary>
+                <T text={"Hapus tulisan"} />
+              </summary>
               <form action={save}>
                 <input type="hidden" name="slug" value={post.slug} />
                 <input type="hidden" name="version" value={post.version} />
@@ -202,24 +234,32 @@ export default async function Admin({
                   <input name="confirm" type="checkbox" value="yes" required />
                   Hapus permanen tulisan “{post.title}” dari situs dan dasbor
                 </label>
-                <button type="submit">Ya, hapus tulisan</button>
+                <button type="submit">
+                  <T text={"Ya, hapus tulisan"} />
+                </button>
               </form>
             </details>
           )}
-          <h2 id="posts">Semua tulisan</h2>
+          <h2 id="posts">
+            <T text={"Semua tulisan"} />
+          </h2>
           <div className="postLibrary">
             {posts.map((p) => (
               <div key={p.slug}>
                 <span data-published={p.published}>
-                  {scheduled(p)
-                    ? "Terjadwal · " +
-                      new Date(p.publishAt!).toLocaleString("id-ID", {
-                        timeZone: "Asia/Jakarta",
-                      }) +
-                      " WIB"
-                    : p.published
-                      ? "Terbit"
-                      : "Draf"}
+                  <T
+                    text={
+                      scheduled(p)
+                        ? "Terjadwal · " +
+                          new Date(p.publishAt!).toLocaleString("id-ID", {
+                            timeZone: "Asia/Jakarta",
+                          }) +
+                          " WIB"
+                        : p.published
+                          ? "Terbit"
+                          : "Draf"
+                    }
+                  />
                 </span>
                 <Link href={"/admin?edit=" + p.slug + "#editor"}>
                   {p.title}
@@ -230,7 +270,7 @@ export default async function Admin({
                     target="_blank"
                     aria-label={"Lihat " + p.title}
                   >
-                    Lihat ↗
+                    <T text={"Lihat ↗"} />
                   </Link>
                 )}
               </div>

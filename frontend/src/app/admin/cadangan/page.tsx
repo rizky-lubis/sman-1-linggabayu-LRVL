@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import { redirect } from "next/navigation";
 import { allowed } from "@/data/access";
 import { backups } from "@/data/backup";
@@ -14,29 +15,43 @@ export default async function Backups({
     list = await backups();
   return (
     <section className="paper manage work">
-      <small>Ruang pemilik</small>
-      <h1>Cadangan konten</h1>
+      <small>
+        <T text={"Ruang pemilik"} />
+      </small>
+      <h1>
+        <T text={"Cadangan konten"} />
+      </h1>
       <Feedback status={status} />
       <p>
-        Simpan profil, berita termasuk draf, agenda, seluruh direktori dan foto.
-        Akun serta statistik tetap terpisah.
+        <T
+          text={
+            "Simpan profil, berita termasuk draf, agenda, seluruh direktori dan foto. Akun serta statistik tetap terpisah."
+          }
+        />
       </p>
       <form action={backupAction}>
         <button value="create" name="action">
-          Buat cadangan sekarang
+          <T text={"Buat cadangan sekarang"} />
         </button>
       </form>
-      <h2>Riwayat cadangan ({list.length})</h2>
+      <h2>
+        <T text={"Riwayat cadangan ("} />
+        {list.length})
+      </h2>
       <p>
-        Cadangan tersimpan di server ini. Unduh salinan dan simpan di tempat
-        pribadi. Pemulihan mengganti seluruh konten dan otomatis mencadangkan
-        versi sebelumnya.
+        <T
+          text={
+            "Cadangan tersimpan di server ini. Unduh salinan dan simpan di tempat pribadi. Pemulihan mengganti seluruh konten dan otomatis mencadangkan versi sebelumnya."
+          }
+        />
       </p>
       {list.map((id) => (
         <div className="officeItem" key={id}>
           <div>
             <small>
-              {id.includes("-auto-") ? "Sebelum pemulihan" : "Manual"}
+              <T
+                text={id.includes("-auto-") ? "Sebelum pemulihan" : "Manual"}
+              />
             </small>
             <br />
             <strong>
@@ -49,21 +64,31 @@ export default async function Backups({
             </strong>
           </div>
           <a href={"/admin/cadangan/unduh?id=" + id} download>
-            Unduh
+            <T text={"Unduh"} />
           </a>
           {["restore", "delete"].map((a) => (
             <details key={a}>
-              <summary>{a === "restore" ? "Pulihkan" : "Hapus"}</summary>
+              <summary>
+                <T text={a === "restore" ? "Pulihkan" : "Hapus"} />
+              </summary>
               <form action={backupAction}>
                 <input type="hidden" name="id" value={id} />
                 <label>
                   <input type="checkbox" required name="confirm" />{" "}
-                  {a === "restore"
-                    ? "Ganti konten aktif dengan versi ini"
-                    : "Hapus permanen cadangan ini"}
+                  <T
+                    text={
+                      a === "restore"
+                        ? "Ganti konten aktif dengan versi ini"
+                        : "Hapus permanen cadangan ini"
+                    }
+                  />
                 </label>
                 <button name="action" value={a}>
-                  {a === "restore" ? "Pulihkan konten" : "Hapus cadangan"}
+                  <T
+                    text={
+                      a === "restore" ? "Pulihkan konten" : "Hapus cadangan"
+                    }
+                  />
                 </button>
               </form>
             </details>

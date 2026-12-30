@@ -4,7 +4,7 @@ import SchoolPage from "@/components/SchoolPage";
 import SchoolCollection from "@/components/SchoolCollection";
 
 import Link from "next/link";
-import { clubs } from "@/data/media";
+import { clubs } from "@/data/public-content";
 
 export const metadata = { title: "Ekstrakurikuler" };
 export default async function Activities({

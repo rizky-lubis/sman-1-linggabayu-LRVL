@@ -31,7 +31,7 @@ export default function ArticlePreview() {
           dialog.current?.showModal();
         }}
       >
-        Pratinjau
+        <T text={"Pratinjau"} />
       </button>
       <dialog
         className="articlePreview"
@@ -39,7 +39,9 @@ export default function ArticlePreview() {
         aria-label="Pratinjau tulisan"
       >
         <div>
-          <strong>Pratinjau tulisan</strong>
+          <strong>
+            <T text={"Pratinjau tulisan"} />
+          </strong>
           <button
             type="button"
             className="secondary"

@@ -1,3 +1,6 @@
+import { sources } from "@/data/public-content";
+import Translations from "./Translations";
+import { T } from "@/components/Language";
 import { adminServices, changeService } from "@/data/services";
 import { allowed } from "@/data/access";
 import { redirect } from "next/navigation";
@@ -31,6 +34,7 @@ export default async function Page({
     students = [],
     open,
     panorama,
+    translations = {},
     docs = [],
     log = [],
   } = await adminServices();
@@ -74,45 +78,70 @@ export default async function Page({
   );
   return (
     <section className="paper serviceAdmin">
-      <Link href="/admin">← Dasbor</Link>
-      <h1>Layanan sekolah</h1>
+      <Link href="/admin">
+        <T text={"← Dasbor"} />
+      </Link>
+      <h1>
+        <T text={"Layanan sekolah"} />
+      </h1>
       {status && (
         <p role="status">
-          {status === "ratio"
-            ? "Pilih panorama dengan perbandingan lebar dan tinggi 2:1."
-            : status === "saved"
-              ? "Perubahan tersimpan."
-              : "Perubahan gagal. Periksa kolom dan coba lagi."}
+          <T
+            text={
+              status === "ratio"
+                ? "Pilih panorama dengan perbandingan lebar dan tinggi 2:1."
+                : status === "saved"
+                  ? "Perubahan tersimpan."
+                  : "Perubahan gagal. Periksa kolom dan coba lagi."
+            }
+          />
         </p>
       )}
       <div className="serviceNav">
-        <a href="#daftar">Pendaftaran</a>
-        <a href="#docs">Dokumen</a>
+        <a href="#daftar">
+          <T text={"Pendaftaran"} />
+        </a>
+        <a href="#docs">
+          <T text={"Dokumen"} />
+        </a>
+        <a href="#english">English</a>
         <a href="#assets">Media</a>
-        <a href="#log">Riwayat</a>
+        <a href="#log">
+          <T text={"Riwayat"} />
+        </a>
       </div>
       <section id="daftar">
-        <h2>Prapendaftaran · {students.length}</h2>
+        <h2>
+          <T text={"Prapendaftaran ·"} /> {students.length}
+        </h2>
         <p>
-          Formulir {open ? "dibuka" : "ditutup"}. Hanya pemilik dan admin yang
-          dapat membaca data ini. Hapus data setelah proses selesai.
+          <T text={"Formulir"} /> <T text={open ? "dibuka" : "ditutup"} />
+          <T
+            text={
+              ". Hanya pemilik dan admin yang dapat membaca data ini. Hapus data setelah proses selesai."
+            }
+          />
         </p>
         <form action={change}>
           <button name="op" value={open ? "close" : "open"}>
-            {open ? "Tutup" : "Buka"} pendaftaran
+            <T text={open ? "Tutup" : "Buka"} /> <T text={"pendaftaran"} />
           </button>
         </form>
         {students.map((s) => (
           <details key={s.id}>
             <summary>
               {s.name} ·{" "}
-              {s.progress === "done"
-                ? "Selesai"
-                : s.progress === "follow"
-                  ? "Perlu kontak"
-                  : s.reviewed
-                    ? "Diperiksa"
-                    : "Baru"}
+              <T
+                text={
+                  s.progress === "done"
+                    ? "Selesai"
+                    : s.progress === "follow"
+                      ? "Perlu kontak"
+                      : s.reviewed
+                        ? "Diperiksa"
+                        : "Baru"
+                }
+              />
             </summary>
             <p>
               {s.origin} · {s.contact}
@@ -123,39 +152,41 @@ export default async function Page({
               <input name="id" type="hidden" value={s.id} />
               {s.progress !== "follow" && (
                 <button name="op" value="follow">
-                  Minta hubungi sekolah
+                  <T text={"Minta hubungi sekolah"} />
                 </button>
               )}
               {s.progress !== "done" && (
                 <button name="op" value="done">
-                  Tandai selesai
+                  <T text={"Tandai selesai"} />
                 </button>
               )}
               {(!s.reviewed || s.progress !== "review") && (
                 <button name="op" value="review">
-                  Tandai diperiksa
+                  <T text={"Tandai diperiksa"} />
                 </button>
               )}
               <label>
-                <input type="checkbox" name="confirm" value="yes" /> Konfirmasi
-                penghapusan
+                <input type="checkbox" name="confirm" value="yes" />{" "}
+                <T text={"Konfirmasi penghapusan"} />
               </label>
               <button className="secondary" name="op" value="erase">
-                Hapus data
+                <T text={"Hapus data"} />
               </button>
             </form>
           </details>
         ))}
       </section>
       <section id="docs">
-        <h2>Pusat unduhan</h2>
+        <h2>
+          <T text={"Pusat unduhan"} />
+        </h2>
         <form action={change}>
           <label>
-            Judul dokumen
+            <T text={"Judul dokumen"} />
             <input required name="title" maxLength={120} />
           </label>
           <label>
-            Tautan unduhan publik (HTTPS)
+            <T text={"Tautan unduhan publik (HTTPS)"} />
             <input
               type="url"
               required
@@ -165,7 +196,7 @@ export default async function Page({
             />
           </label>
           <button name="op" value="document">
-            Terbitkan dokumen
+            <T text={"Terbitkan dokumen"} />
           </button>
         </form>
         {docs.map((d) => (
@@ -173,22 +204,34 @@ export default async function Page({
             <a href={d.url}>{d.title} ↗</a>
             <input name="id" type="hidden" value={d.id} />
             <button name="op" className="secondary" value="remove">
-              Hapus tautan
+              <T text={"Hapus tautan"} />
             </button>
           </form>
         ))}
       </section>
+      <Translations
+        rows={await sources()}
+        values={translations}
+        action={change}
+      />
       <section id="assets">
-        <h2>Tur panorama 360°</h2>
+        <h2>
+          <T text={"Tur panorama 360°"} />
+        </h2>
         <p>
-          Unggah foto panorama equirectangular 2:1 di galeri, lalu pilih di
-          sini. Periksa tampilan di halaman tur.
+          <T
+            text={
+              "Unggah foto panorama equirectangular 2:1 di galeri, lalu pilih di sini. Periksa tampilan di halaman tur."
+            }
+          />
         </p>
         <form action={change}>
           <label>
-            Foto panorama
+            <T text={"Foto panorama"} />
             <select name="panorama" defaultValue={panorama || ""}>
-              <option value="">Nonaktif</option>
+              <option value="">
+                <T text={"Nonaktif"} />
+              </option>
               {m.photos.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.title}
@@ -197,15 +240,25 @@ export default async function Page({
             </select>
           </label>
           <button name="op" value="panorama">
-            Simpan panorama
+            <T text={"Simpan panorama"} />
           </button>
         </form>
-        <h2>Pustaka media</h2>
+        <h2>
+          <T text={"Pustaka media"} />
+        </h2>
         <Library items={assets} />
       </section>
       <section id="log">
-        <h2>Riwayat perubahan</h2>
-        <p>Menampilkan hingga 300 perubahan terbaru sejak fitur diaktifkan.</p>
+        <h2>
+          <T text={"Riwayat perubahan"} />
+        </h2>
+        <p>
+          <T
+            text={
+              "Menampilkan hingga 300 perubahan terbaru sejak fitur diaktifkan."
+            }
+          />
+        </p>
         {log.map((l, i) => (
           <div key={i}>
             <strong>

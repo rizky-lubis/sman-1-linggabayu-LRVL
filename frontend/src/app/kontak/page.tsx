@@ -1,7 +1,7 @@
 import { T } from "@/components/Language";
 import CampusPhoto from "@/components/CampusPhoto";
 import SchoolPage from "@/components/SchoolPage";
-import { profile } from "@/data/profile";
+import { profile } from "@/data/public-content";
 import Draft from "./Draft";
 import styles from "../profil/profile.module.css";
 export const metadata = { title: "Hubungi kami" };

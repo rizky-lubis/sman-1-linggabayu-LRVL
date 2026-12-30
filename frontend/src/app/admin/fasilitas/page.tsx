@@ -1,3 +1,4 @@
+import { T } from "@/components/Language";
 import Notice from "@/app/admin/Notice";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,27 +35,38 @@ export default async function ManageFacilities({
   const selected = list.find((f) => f.id === edit);
   return (
     <section className="paper manage facilityAdmin">
-      <Link href="/admin">← Pengelola sekolah</Link>
-      <h1>Fasilitas sekolah</h1>
+      <Link href="/admin">
+        <T text={"← Pengelola sekolah"} />
+      </Link>
+      <h1>
+        <T text={"Fasilitas sekolah"} />
+      </h1>
       <div className="actions">
         <Link href="/fasilitas" target="_blank">
-          Lihat halaman publik ↗
+          <T text={"Lihat halaman publik ↗"} />
         </Link>
-        <Link href="#daftar">Daftar fasilitas ({list.length}) ↓</Link>
+        <Link href="#daftar">
+          <T text={"Daftar fasilitas ("} />
+          {list.length}) ↓
+        </Link>
       </div>
       {status && Object.hasOwn(messages, status) && (
         <Notice key={status} status={status}>
-          {messages[status]}
+          <T text={messages[status]} />
         </Notice>
       )}
       {edit && !selected ? (
         <p>
-          Fasilitas tidak ditemukan.{" "}
-          <Link href="/admin/fasilitas">Kembali</Link>
+          <T text={"Fasilitas tidak ditemukan."} />{" "}
+          <Link href="/admin/fasilitas">
+            <T text={"Kembali"} />
+          </Link>
         </p>
       ) : (
         <>
-          <h2>{selected ? "Edit fasilitas" : "Tambah fasilitas"}</h2>
+          <h2>
+            <T text={selected ? "Edit fasilitas" : "Tambah fasilitas"} />
+          </h2>
           <form
             action={updateFacility}
             key={selected?.version ?? "new"}
@@ -68,7 +80,7 @@ export default async function ManageFacilities({
               value={selected?.version ?? ""}
             />
             <label>
-              Nama fasilitas
+              <T text={"Nama fasilitas"} />
               <input
                 name="name"
                 required
@@ -77,7 +89,7 @@ export default async function ManageFacilities({
               />
             </label>
             <label>
-              Deskripsi fasilitas
+              <T text={"Deskripsi fasilitas"} />
               <textarea
                 name="description"
                 required
@@ -91,22 +103,38 @@ export default async function ManageFacilities({
               current={selected ? photoUrl(selected.image, true) : undefined}
             />
             <p>
-              Gunakan foto horizontal JPG, PNG atau WebP hingga 8 MB.{" "}
-              {selected
-                ? "Biarkan pilihan berkas kosong untuk mempertahankan foto lama."
-                : "Foto dan keterangan akan langsung tampil di situs."}
+              <T
+                text={"Gunakan foto horizontal JPG, PNG atau WebP hingga 8 MB."}
+              />{" "}
+              <T
+                text={
+                  selected
+                    ? "Biarkan pilihan berkas kosong untuk mempertahankan foto lama."
+                    : "Foto dan keterangan akan langsung tampil di situs."
+                }
+              />
             </p>
             <div className="actions">
               <Submit
                 text={selected ? "Simpan perubahan" : "Tambah dan terbitkan"}
               />
-              {selected && <Link href="/admin/fasilitas">Batal</Link>}
+              {selected && (
+                <Link href="/admin/fasilitas">
+                  <T text={"Batal"} />
+                </Link>
+              )}
             </div>
           </form>
         </>
       )}
-      <h2 id="daftar">Daftar fasilitas</h2>
-      {!list.length && <p>Belum ada fasilitas yang ditambahkan.</p>}
+      <h2 id="daftar">
+        <T text={"Daftar fasilitas"} />
+      </h2>
+      {!list.length && (
+        <p>
+          <T text={"Belum ada fasilitas yang ditambahkan."} />
+        </p>
+      )}
       {list.map((f) => (
         <section className="photoEntry facilityEntry" key={f.version}>
           <Image
@@ -121,14 +149,17 @@ export default async function ManageFacilities({
             <p>{f.description}</p>
             <Link href={"/admin/fasilitas?edit=" + f.id}>Edit</Link>
             <details>
-              <summary>Hapus</summary>
+              <summary>
+                <T text={"Hapus"} />
+              </summary>
               <form action={updateFacility}>
                 <input type="hidden" name="id" value={f.id} />
                 <input type="hidden" name="version" value={f.version} />
                 <input type="hidden" name="action" value="delete" />
                 <label className="check">
                   <input type="checkbox" required name="confirm" value="yes" />
-                  Hapus permanen {f.name} beserta fotonya
+                  <T text={"Hapus permanen"} /> {f.name}{" "}
+                  <T text={"beserta fotonya"} />
                 </label>
                 <Submit text="Ya, hapus fasilitas" />
               </form>

@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/Language";
+
 import Crest from "@/components/Crest";
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -62,11 +64,19 @@ export function Picker({ kind, current }: { kind: string; current?: string }) {
           }}
         />
       </label>
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p role="alert">
+          <T text={error} />
+        </p>
+      )}
     </>
   );
 }
 export function Submit({ text }: { text: string }) {
   const { pending } = useFormStatus();
-  return <button disabled={pending}>{pending ? "Menyimpan…" : text}</button>;
+  return (
+    <button disabled={pending}>
+      <T text={pending ? "Menyimpan…" : text} />
+    </button>
+  );
 }

@@ -3,11 +3,11 @@ import styles from "../../profil/profile.module.css";
 import "@/components/information.css";
 import ShareArticle from "@/components/ShareArticle";
 import Image from "next/image";
-import { media } from "@/data/media";
+import { media } from "@/data/public-content";
 import { photoUrl } from "@/data/photos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { publishedPosts, dateLabel } from "@/data/news";
+import { publishedPosts, dateLabel } from "@/data/public-content";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 async function get({ params }: Props) {

@@ -2,7 +2,7 @@ import { T } from "@/components/Language";
 import CampusPhoto from "@/components/CampusPhoto";
 import SchoolPage from "@/components/SchoolPage";
 import Link from "next/link";
-import { profile } from "@/data/profile";
+import { profile } from "@/data/public-content";
 import { portal } from "@/data/ppdb";
 import styles from "../profil/profile.module.css";
 export const metadata = { title: "Penerimaan murid baru" };

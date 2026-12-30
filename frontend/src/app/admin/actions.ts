@@ -1,4 +1,7 @@
 "use server";
+import { after } from "next/server";
+import { notify } from "@/data/push";
+
 import { audit } from "@/data/services";
 import { endSession } from "@/data/api";
 import { redirect } from "next/navigation";
@@ -31,5 +34,7 @@ export async function save(data: FormData) {
   } catch {
     status = "disk";
   }
+  if (status === "terbit" && data.get("category") === "Pengumuman")
+    after(() => notify());
   redirect("/admin?status=" + status);
 }

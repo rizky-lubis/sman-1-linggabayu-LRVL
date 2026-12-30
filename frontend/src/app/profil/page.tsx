@@ -3,7 +3,7 @@ import CampusPhoto from "@/components/CampusPhoto";
 import Principal from "@/components/Principal";
 import SchoolPage from "@/components/SchoolPage";
 import Link from "next/link";
-import { profile } from "@/data/profile";
+import { profile } from "@/data/public-content";
 import styles from "./profile.module.css";
 export const metadata = { title: "Profil sekolah" };
 export default async function Page() {

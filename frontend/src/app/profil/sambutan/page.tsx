@@ -1,8 +1,8 @@
 import { T } from "@/components/Language";
 import Link from "next/link";
 import Image from "next/image";
-import { profile } from "@/data/profile";
-import { media } from "@/data/media";
+import { profile } from "@/data/public-content";
+import { media } from "@/data/public-content";
 import { photoUrl } from "@/data/photos";
 import styles from "../profile.module.css";
 export const metadata = { title: "Sambutan kepala sekolah" };

@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/Language";
+
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { login } from "./actions";
@@ -6,7 +8,7 @@ function Enter() {
   const { pending } = useFormStatus();
   return (
     <button disabled={pending} type="submit">
-      {pending ? "Memeriksa…" : "Masuk"}
+      <T text={pending ? "Memeriksa…" : "Masuk"} />
     </button>
   );
 }
@@ -23,7 +25,7 @@ export default function SignIn({
       {hasAccounts && (
         <div className="accessChoice">
           <a href="/admin" aria-current={!account ? "page" : undefined}>
-            Pemilik
+            <T text={"Pemilik"} />
           </a>
           <a
             href="/admin?akses=akun"
@@ -41,7 +43,7 @@ export default function SignIn({
         />
         {account && (
           <label>
-            Nama pengguna
+            <T text={"Nama pengguna"} />
             <input
               name="username"
               autoComplete="username"
@@ -51,7 +53,7 @@ export default function SignIn({
           </label>
         )}
         <label htmlFor="loginKey">
-          {account ? "Kata sandi" : "Kunci pengelola"}
+          <T text={account ? "Kata sandi" : "Kunci pengelola"} />
         </label>
         <div className="loginField">
           <input
@@ -70,7 +72,7 @@ export default function SignIn({
             aria-pressed={visible}
             onClick={() => show(!visible)}
           >
-            {visible ? "Sembunyikan" : "Lihat"}
+            <T text={visible ? "Sembunyikan" : "Lihat"} />
           </button>
         </div>
         <Enter />

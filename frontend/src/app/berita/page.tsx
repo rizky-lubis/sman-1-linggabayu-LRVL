@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { T } from "@/components/Language";
 import NewsFeed from "./NewsFeed";
 import SchoolPage from "@/components/SchoolPage";
-import { publishedPosts } from "@/data/news";
+import { publishedPosts } from "@/data/public-content";
 import Link from "next/link";
 export const metadata = { title: "Berita dan pengumuman" };
 export default async function News({
